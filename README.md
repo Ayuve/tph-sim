@@ -16,9 +16,9 @@ Dilengkapi dengan **implementasi C++ (Desktop GUI & Console)** serta **Web Inter
 ---
 
 ## Anggota Kelompok 1
-* **Eky Ayu Veriska** (`109102530003`)
-* **Dina Fithratul Khilma** (`109102500008`)
-* **Carrissa Asti Widya Artanti** (`109102500006`)
+* **Eky Ayu Veriska**
+* **Dina Fithratul Khilma**
+* **Carrissa Asti Widya Artanti**
 
 ---
 
