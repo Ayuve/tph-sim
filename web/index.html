@@ -989,39 +989,213 @@
       .form-row-3 { grid-template-columns: 1fr; }
     }
 
-    /* ===== RAPIKAN TATA LETAK ===== */
-    .container { max-width: 1440px; }
-    .play-viewport { max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
-    .play-viewport > * { min-width: 0; }
+    /* ===== FULL VISUAL INTERAKTIF + BUBBLE CHAT + MODAL ===== */
+    .container { max-width: 1280px; }
+    .play-viewport { max-width: 100%; display: block; }
     .stage-lobby { aspect-ratio: 8 / 3; background: #8fc1b5 url('assets/background/lobi_lebar.svg') center / 100% 100% no-repeat; }
     .stage-room-name, .stage-room-sub { white-space: normal; overflow: visible; }
     .stage-room-name { min-height: 2.3em; display: flex; align-items: center; }
     .board-overlay { top: 29%; width: 15%; background: transparent; }
-    .receptionist-sprite { left: 16%; top: 14%; height: 39%; clip-path: inset(0 0 32% 0); }
-    .actor-sprite { height: clamp(44px, 5.4vw, 78px); }
-    .queue-more-badge { margin-top: -84px; }
-    .control-dock { grid-template-columns: 1fr; margin-bottom: 0; }
-    .dock-inputs { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .dock-inputs .mini-field:nth-child(1) { grid-column: span 4; }
-    .dock-inputs .mini-field:nth-child(2) { grid-column: span 8; }
-    .dock-inputs .mini-field:nth-child(3) { grid-column: span 6; }
-    .dock-inputs .mini-field:nth-child(4) { grid-column: span 6; }
-    .dock-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 1100px) { .play-viewport { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 640px) {
-      .stage-lobby { aspect-ratio: 5 / 3; background-size: cover; background-position: left center; }
-      .board-overlay { left: 80%; top: 28.5%; width: 24%; font-size: 0.78rem; }
-      .receptionist-sprite { left: 26%; top: 14%; height: 39%; }
-      .actor-sprite { height: 34px; }
-      .queue-more-badge { margin-top: -52px; font-size: 0.62rem; padding: 2px 7px; }
+    .receptionist-sprite { left: 16%; top: 21%; height: 34%; clip-path: inset(0 0 32% 0); }
+    .reception-bubble-wrap {
+      position: absolute;
+      left: 20.5%;
+      top: 1.5%;
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: auto;
     }
-    /* ===== HP ===== */
+    .reception-bubble {
+      position: relative;
+      background: #ffffff;
+      color: var(--accent-dark);
+      border: 2.5px solid var(--navy);
+      border-radius: 16px;
+      padding: 5px 12px;
+      font-size: clamp(0.62rem, 1vw, 0.8rem);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+      animation: bubbleFloat 2.1s ease-in-out infinite;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+    }
+    .reception-bubble:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .reception-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 9px 8px 0 8px;
+      border-style: solid;
+      border-color: var(--navy) transparent transparent transparent;
+    }
+    .reception-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 7px 6px 0 6px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+    .reception-bubble:hover::after {
+      border-color: var(--accent) transparent transparent transparent;
+    }
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .actor-sprite { height: clamp(44px, 5vw, 76px); }
+    .queue-more-badge { margin-top: -84px; }
+
+    /* Bar aksi cepat ringkas di bawah arena */
+    .quick-action-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .quick-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .quick-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+    .quick-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .quick-btn.primary:hover { background: var(--accent-dark); }
+    .quick-btn.secondary { background: #fff; border-color: var(--accent); color: var(--accent-dark); }
+
+    /* Modal Pop-up Pengisian Data */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--card);
+      border: 2px solid var(--navy);
+      border-top: 6px solid var(--accent);
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px 18px 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      animation: popModal 0.18s ease-out;
+    }
+    .modal-card.wide { max-width: 680px; }
+    @keyframes popModal {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h3 {
+      font-size: 0.96rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .modal-sub-banner {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: var(--accent-dark);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dock-act-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .dock-btns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
     @media (max-width: 640px) {
       .stage-rooms-row .stage-room:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .stage-lobby { aspect-ratio: 4 / 3; background-size: 145.45% auto; background-position: left top; }
       .board-overlay { left: 72.7%; top: 21%; width: 21%; }
-      .receptionist-sprite { left: 23.6%; top: 10.2%; height: 28.4%; }
+      .receptionist-sprite { left: 23.6%; top: 15.5%; height: 25%; }
+      .reception-bubble-wrap { left: 29.8%; top: 1.5%; }
+      .reception-bubble { padding: 3px 8px; font-size: 0.62rem; border-width: 2px; }
+      .actor-sprite { height: 34px; }
       .queue-more-badge { margin-top: -74px; }
+      .quick-action-bar { justify-content: center; }
+      .quick-group { justify-content: center; width: 100%; }
+      .quick-btn { flex: 1 1 auto; justify-content: center; font-size: 0.72rem; padding: 6px 8px; }
+      .modal-form-grid { grid-template-columns: 1fr; }
+      .dock-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -1085,8 +1259,13 @@
             <div id="stageRoomsRow" class="stage-rooms-row"></div>
           </div>
 
-          <!-- LOBI RESEPSIONIS (RASIO TETAP 16:9) -->
+          <!-- LOBI RESEPSIONIS -->
           <div id="stageLobby" class="stage-lobby">
+            <div class="reception-bubble-wrap">
+              <button class="reception-bubble" onclick="playSound('klik'); openModal('modalDaftar')" title="Klik untuk mendaftarkan pasien baru">
+                <span>&#128172; + Daftar Pasien</span>
+              </button>
+            </div>
             <div id="boardOverlay" class="board-overlay">
               <span id="boardNumber">- -</span>
               <span id="boardName" class="board-subname">KOSONG</span>
@@ -1099,141 +1278,166 @@
         </div>
       </section>
 
-      <!-- DOCK TOMBOL UTAMA DI BAWAH ARENA -->
-      <section class="control-dock">
-        <div class="dock-group">
-          <div class="dock-title">
-            <span>Daftarkan Pasien Baru</span>
-          </div>
-          <div class="dock-inputs">
-            <div class="mini-field">
-              <label>ID</label>
-              <input type="number" id="inPid" value="104" />
-            </div>
-            <div class="mini-field">
-              <label>Nama</label>
-              <input type="text" id="inPname" placeholder="Nama" />
-            </div>
-            <div class="mini-field">
-              <label>Penyakit</label>
-              <select id="inPdisease">
-                <option value="Umum">Umum</option>
-                <option value="Jantung">Jantung</option>
-                <option value="Migrain">Migrain</option>
-                <option value="Alergi">Alergi</option>
-                <option value="Stres">Stres</option>
-              </select>
-            </div>
-            <div class="mini-field">
-              <label>Urgensi</label>
-              <select id="inPurg">
-                <option value="1">1 - Biasa</option>
-                <option value="2">2 - Darurat</option>
-              </select>
-            </div>
-          </div>
-          <div class="dock-submit-row">
-            <button class="sprite-btn" onclick="uiDaftarPasien()" title="Daftarkan Pasien ke Antrean" aria-label="Daftar Pasien">
-              <img src="assets/ui/tombol_daftar.png" alt="Daftar" />
-            </button>
-            <button class="btn" onclick="uiAutoAssign()">&#9889; Auto-Assign HEAD</button>
-          </div>
+      <!-- BAR AKSI VISUAL RINGKAS -->
+      <section class="quick-action-bar">
+        <div class="quick-group">
+          <button class="quick-btn primary" onclick="playSound('klik'); openModal('modalDaftar')">&#128172; Daftar Pasien</button>
+          <button class="quick-btn secondary" onclick="uiAutoAssign()">&#9889; Auto-Assign HEAD</button>
+          <button class="quick-btn" onclick="playSound('klik'); openModal('modalAksi')">&#129658; Aksi Pasien / Room</button>
         </div>
-
-        <div class="dock-group">
-          <div class="dock-title">
-            <span>Aksi Antrean &amp; Room</span>
-          </div>
-          <div class="dock-act-inputs">
-            <div class="mini-field">
-              <label>ID Room</label>
-              <input type="number" id="actRoom" value="1" />
-            </div>
-            <div class="mini-field">
-              <label>ID Pasien</label>
-              <input type="number" id="actPid" value="103" />
-            </div>
-            <div class="mini-field">
-              <label>Tujuan Pindah</label>
-              <input type="number" id="actTuj" placeholder="ID" />
-            </div>
-          </div>
-          <div class="dock-btns">
-            <button class="sprite-btn" onclick="uiManualAssign()" title="Panggil Pasien Terdepan ke ID Room" aria-label="Panggil">
-              <img src="assets/ui/tombol_panggil.png" alt="Panggil" />
-            </button>
-            <button class="sprite-btn" onclick="uiSelesai()" title="Selesai Treatment" aria-label="Selesai">
-              <img src="assets/ui/tombol_selesai.png" alt="Selesai" />
-            </button>
-            <button class="sprite-btn" onclick="uiPindahRoom()" title="Pindah Antar Room" aria-label="Pindah">
-              <img src="assets/ui/tombol_pindah.png" alt="Pindah" />
-            </button>
-            <button class="btn-pill-danger" onclick="uiBatalAntrean()">Batal</button>
-          </div>
+        <div class="quick-group">
+          <button class="quick-btn" onclick="playSound('klik'); openModal('modalRoom')">&#127973; Kelola Room</button>
+          <button class="quick-btn" onclick="playSound('klik'); openModal('modalStats')">&#128202; Cari &amp; Stats</button>
         </div>
       </section>
     </div>
 
-    <!-- PANEL KELOLA ROOM + CARI & STATS -->
-    <section class="panel" style="margin-bottom: 12px;">
-      <div class="tabs">
-        <button id="tabBtn0" class="tab-btn active" onclick="playSound('klik'); setUtilTab(0)">Kelola Room</button>
-        <button id="tabBtn1" class="tab-btn" onclick="playSound('klik'); setUtilTab(1)">Cari &amp; Stats</button>
-      </div>
-
-      <!-- TAB 0: KELOLA ROOM -->
-      <div id="utilTab0" class="utility-grid" style="margin-bottom:0;">
-        <div>
-          <div style="font-size:0.78rem; font-weight:700; color:var(--accent-dark); margin-bottom:6px;">TAMBAH ROOM BARU</div>
-          <div class="form-row-2">
-            <div class="mini-field">
-              <label>ID Room Baru</label>
-              <input type="number" id="rId" value="6" />
-            </div>
-            <div class="mini-field">
-              <label>Nama Room</label>
-              <input type="text" id="rName" value="Klinik Umum 2" />
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div class="mini-field">
-              <label>Penyakit Ditangani</label>
-              <input type="text" id="rDisease" value="Umum" />
-            </div>
-            <div class="mini-field">
-              <label>Kapasitas Maksimal</label>
-              <input type="number" id="rCap" value="3" />
-            </div>
-          </div>
-          <button class="btn" onclick="uiTambahRoom()">+ Tambah Room</button>
+    <!-- MODAL POP-UP 1: DAFTARKAN PASIEN (DARI BUBBLE CHAT RESEPSIONIS) -->
+    <div id="modalDaftar" class="modal-backdrop hidden" onclick="backdropClose(event, 'modalDaftar')">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>&#128172; Resepsionis &mdash; Daftarkan Pasien Baru</h3>
+          <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
         </div>
-
-        <div>
-          <div style="font-size:0.78rem; font-weight:700; color:var(--accent-dark); margin-bottom:6px;">UBAH KAPASITAS &amp; HAPUS ROOM</div>
-          <div class="form-row-2">
-            <div class="mini-field">
-              <label>ID Room</label>
-              <input type="number" id="rEditId" value="1" />
-            </div>
-            <div class="mini-field">
-              <label>Kapasitas Baru</label>
-              <input type="number" id="rEditCap" value="2" />
-            </div>
+        <div class="modal-sub-banner">Isi data pasien untuk dimasukkan ke antrean reception (FIFO / sisip Darurat).</div>
+        <div class="modal-form-grid">
+          <div class="mini-field">
+            <label>ID Pasien</label>
+            <input type="number" id="inPid" value="104" />
           </div>
-          <button class="btn secondary" style="margin-bottom:10px;" onclick="uiUbahKapasitas()">Ubah Kapasitas</button>
-
-          <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:end;">
-            <div class="mini-field">
-              <label>ID Room Dihapus (Kosong)</label>
-              <input type="number" id="rDelId" placeholder="ID Room" />
-            </div>
-            <button class="btn danger" style="width:auto; padding:6px 12px;" onclick="uiHapusRoom()">- Hapus Room</button>
+          <div class="mini-field">
+            <label>Nama Pasien</label>
+            <input type="text" id="inPname" placeholder="Contoh: Rina" />
+          </div>
+          <div class="mini-field">
+            <label>Penyakit / Keluhan</label>
+            <select id="inPdisease">
+              <option value="Umum">Umum</option>
+              <option value="Jantung">Jantung</option>
+              <option value="Migrain">Migrain</option>
+              <option value="Alergi">Alergi</option>
+              <option value="Stres">Stres</option>
+            </select>
+          </div>
+          <div class="mini-field">
+            <label>Urgensi</label>
+            <select id="inPurg">
+              <option value="1">1 - Biasa (FIFO)</option>
+              <option value="2">2 - Darurat (Sisip Depan)</option>
+            </select>
           </div>
         </div>
+        <div style="display:flex; justify-content:center;">
+          <button class="sprite-btn" onclick="uiDaftarPasien()" title="Daftarkan Pasien ke Antrean" aria-label="Daftar Pasien">
+            <img src="assets/ui/tombol_daftar.png" alt="Daftar" style="max-width:160px;" />
+          </button>
+        </div>
       </div>
+    </div>
 
-      <!-- TAB 1: CARI & STATS -->
-      <div id="utilTab1" class="hidden">
+    <!-- MODAL POP-UP 2: AKSI PASIEN & ROOM -->
+    <div id="modalAksi" class="modal-backdrop hidden" onclick="backdropClose(event, 'modalAksi')">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>&#129658; Aksi Pasien &amp; Room</h3>
+          <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+        </div>
+        <div id="modalAksiInfo" class="modal-sub-banner">Pilih pasien/room di arena atau masukkan ID secara langsung.</div>
+        <div class="dock-act-inputs">
+          <div class="mini-field">
+            <label>ID Room</label>
+            <input type="number" id="actRoom" value="1" />
+          </div>
+          <div class="mini-field">
+            <label>ID Pasien</label>
+            <input type="number" id="actPid" value="103" />
+          </div>
+          <div class="mini-field">
+            <label>Tujuan Pindah</label>
+            <input type="number" id="actTuj" placeholder="ID" />
+          </div>
+        </div>
+        <div class="dock-btns">
+          <button class="sprite-btn" onclick="uiManualAssign()" title="Panggil Pasien Terdepan ke ID Room" aria-label="Panggil">
+            <img src="assets/ui/tombol_panggil.png" alt="Panggil" />
+          </button>
+          <button class="sprite-btn" onclick="uiSelesai()" title="Selesai Treatment" aria-label="Selesai">
+            <img src="assets/ui/tombol_selesai.png" alt="Selesai" />
+          </button>
+          <button class="sprite-btn" onclick="uiPindahRoom()" title="Pindah Antar Room" aria-label="Pindah">
+            <img src="assets/ui/tombol_pindah.png" alt="Pindah" />
+          </button>
+          <button class="btn-pill-danger" onclick="uiBatalAntrean()">Batal Antre</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL POP-UP 3: KELOLA ROOM -->
+    <div id="modalRoom" class="modal-backdrop hidden" onclick="backdropClose(event, 'modalRoom')">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>&#127973; Kelola Room &amp; Kapasitas</h3>
+          <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="utility-grid" style="margin-bottom:0;">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--accent-dark); margin-bottom:6px;">TAMBAH ROOM BARU</div>
+            <div class="form-row-2">
+              <div class="mini-field">
+                <label>ID Room Baru</label>
+                <input type="number" id="rId" value="6" />
+              </div>
+              <div class="mini-field">
+                <label>Nama Room</label>
+                <input type="text" id="rName" value="Poli Umum 2" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="mini-field">
+                <label>Penyakit Ditangani</label>
+                <input type="text" id="rDisease" value="Umum" />
+              </div>
+              <div class="mini-field">
+                <label>Kapasitas Maksimal</label>
+                <input type="number" id="rCap" value="3" />
+              </div>
+            </div>
+            <button class="btn" onclick="uiTambahRoom()">+ Tambah Room</button>
+          </div>
+
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--accent-dark); margin-bottom:6px;">UBAH KAPASITAS &amp; HAPUS ROOM</div>
+            <div class="form-row-2">
+              <div class="mini-field">
+                <label>ID Room</label>
+                <input type="number" id="rEditId" value="1" />
+              </div>
+              <div class="mini-field">
+                <label>Kapasitas Baru</label>
+                <input type="number" id="rEditCap" value="2" />
+              </div>
+            </div>
+            <button class="btn secondary" style="margin-bottom:10px;" onclick="uiUbahKapasitas()">Ubah Kapasitas</button>
+
+            <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:end;">
+              <div class="mini-field">
+                <label>ID Room Dihapus (Kosong)</label>
+                <input type="number" id="rDelId" placeholder="ID Room" />
+              </div>
+              <button class="btn danger" style="width:auto; padding:6px 12px;" onclick="uiHapusRoom()">- Hapus Room</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL POP-UP 4: CARI & STATS -->
+    <div id="modalStats" class="modal-backdrop hidden" onclick="backdropClose(event, 'modalStats')">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>&#128202; Cari Pasien &amp; Statistik Operasional</h3>
+          <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+        </div>
         <div class="stats-kpis">
           <div class="stat-tile"><span>Ditangani</span><strong id="kpiTreated">0/0</strong></div>
           <div class="stat-tile"><span>Utilisasi RS</span><strong id="kpiUtil">0.0%</strong></div>
@@ -1254,7 +1458,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <!-- MODE STRUKTUR DATA (DISEMBUNYIKAN SECARA DEFAULT, AKTIF DARI TOMBOL PENGATURAN) -->
     <section id="dsSection" class="ds-section hidden">
@@ -1292,11 +1496,11 @@
         <span class="step-pill">4. Selesai Treatment</span>
       </div>
       <ol>
-        <li>Isi <strong>ID</strong>, <strong>Nama</strong>, <strong>Penyakit</strong>, dan <strong>Urgensi</strong> (Biasa atau Darurat), lalu klik tombol <em>Daftar</em>. Pasien berstatus <em>Darurat</em> otomatis menyalip ke depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
+        <li>Klik bubble chat <em>+ Daftar Pasien</em> di atas Resepsionis untuk mengisi data pasien baru. Pasien berstatus <em>Darurat</em> otomatis menyalip ke depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
         <li><strong>Pemanggilan otomatis:</strong> klik <em>Auto-Assign HEAD</em> agar sistem otomatis mencarikan room dengan penyakit cocok dan kapasitas tersedia untuk pasien terdepan.</li>
-        <li><strong>Pemanggilan ke room tertentu:</strong> klik <em>Panggil</em> pada pintu room yang sesuai, atau isi <em>ID Room</em> lalu klik tombol <em>Panggil</em>.</li>
-        <li>Klik tombol <em>Selesai</em> pada pasien di dalam room (atau klik kartu pasien lalu klik tombol <em>Selesai</em>) untuk memunculkan tanda centang, mengeluarkan pasien, dan membebaskan kapasitas room.</li>
-        <li>Gunakan <em>Pindah</em> (mengisi <em>Tujuan Pindah</em>), panel <em>Kelola Room</em> untuk tambah/hapus room atau mengubah kapasitas, serta tombol pengaturan (&#9881;) untuk menyalakan <em>Mode Struktur Data</em>.</li>
+        <li><strong>Pemanggilan ke room tertentu:</strong> klik <em>Panggil</em> langsung pada pintu room yang sesuai, atau klik pasien/tombol <em>Aksi Pasien / Room</em> untuk memilih room tujuan.</li>
+        <li>Klik tombol <em>Selesai</em> pada pasien di dalam room untuk memunculkan tanda centang, mengeluarkan pasien, dan membebaskan kapasitas room.</li>
+        <li>Gunakan <em>Kelola Room</em> untuk tambah/hapus room atau ubah kapasitas, <em>Cari &amp; Stats</em> untuk statistik RS, serta ikon pengaturan (&#9881;) untuk menyalakan <em>Mode Struktur Data</em>.</li>
       </ol>
       <p class="guide-repo">
         Alur logika sama dengan implementasi C++ (<code>core/</code>). Kode sumber:
@@ -1748,6 +1952,29 @@
       setStageToast(`[${p.idPasien}] ${p.namaPasien} berjalan menuju ${room.namaRoom}.`);
     }
 
+    function openModal(id) {
+      closeModal();
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      ["modalDaftar", "modalAksi", "modalRoom", "modalStats"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+    }
+
+    function backdropClose(ev, id) {
+      if (ev.target && ev.target.id === id) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") closeModal();
+    });
+
     function uiDaftarPasien() {
       const pid = parseStrictInt(document.getElementById("inPid").value);
       const nama = document.getElementById("inPname").value.trim();
@@ -1756,6 +1983,7 @@
       if (daftarInternal({ idPasien: pid, namaPasien: nama, penyakit, urgensi: urg, status: "menunggu" })) {
         document.getElementById("inPid").value = pid + 1;
         document.getElementById("inPname").value = "";
+        closeModal();
       }
       render();
     }
@@ -1966,7 +2194,23 @@
         selectedRoomId = rid;
         document.getElementById("actRoom").value = rid;
       }
+      const pQueue = queue.find(p => p.idPasien === pid);
+      let infoText = `Pasien terpilih: #${pid}`;
+      if (pQueue) {
+        infoText = `Pasien di Antrean: [${pQueue.idPasien}] ${pQueue.namaPasien} (${pQueue.penyakit})`;
+      } else {
+        for (const r of rooms) {
+          const pRoom = r.children.find(p => p.idPasien === pid);
+          if (pRoom) {
+            infoText = `Pasien di [${r.idRoom}] ${r.namaRoom}: [${pRoom.idPasien}] ${pRoom.namaPasien} (${pRoom.penyakit})`;
+            break;
+          }
+        }
+      }
+      const infoEl = document.getElementById("modalAksiInfo");
+      if (infoEl) infoEl.textContent = infoText;
       render();
+      openModal("modalAksi");
     }
 
     function selectRoom(rid) {
@@ -1976,13 +2220,6 @@
       document.getElementById("rDelId").value = rid;
       document.getElementById("rEditId").value = rid;
       render();
-    }
-
-    function setUtilTab(idx) {
-      [0, 1].forEach(i => {
-        document.getElementById(`utilTab${i}`).classList.toggle("hidden", i !== idx);
-        document.getElementById(`tabBtn${i}`).classList.toggle("active", i === idx);
-      });
     }
 
     function renderStageRooms() {
