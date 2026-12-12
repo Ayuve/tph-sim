@@ -1,8 +1,8 @@
-# TPH-Sim: Two Point Hospital Simulator (Queue & Multi Linked List)
+# TPH-SIM: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)
 
 Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom Purwokerto (2026).
 
-Aplikasi ini mereplikasi dua mekanik utama dari game **Two Point Hospital**:
+Aplikasi simulasi antrean pasien dan penanganan ruang perawatan rumah sakit yang terinspirasi dari mekanik pada game **Two Point Hospital**:
 1. **Patient Queue** menggunakan struktur data **Linked List Queue** dengan sisip prioritas (pasien darurat didahulukan, urutan FIFO antar tingkat urgensi tetap terjaga) serta batas kapasitas maksimal antrean.
 2. **Room Treatment** menggunakan struktur data **Multi Linked List (1-to-Many)** di mana setiap `Room` berperan sebagai *parent* (`ElmRoom`) dan pasien yang sedang ditangani berperan sebagai *child* (`ElmPasien`).
 
@@ -68,7 +68,7 @@ g++ -std=c++11 -Wall -Wextra -Icore -Iui main.cpp core/queue.cpp core/mll.cpp co
 
 ## Panduan Penggunaan Menu
 
-Saat program dimulai, sistem otomatis memuat 5 *room* awal khas *Two Point Hospital* (`Cardiology`, `GP's Office`, `De-Lux Clinic`, `Clown Clinic`, `Psychiatry`) dan 3 pasien awal di antrean reception.
+Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Cardiology`, `GP's Office`, `De-Lux Clinic`, `Clown Clinic`, `Psychiatry` — terinspirasi dari mekanik *Two Point Hospital*) dan 3 pasien awal di antrean reception.
 
 | Menu | Fitur | Struktur Data / Subprogram |
 | :--- | :--- | :--- |

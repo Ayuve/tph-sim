@@ -3,39 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TPH-Sim :: Interactive Flow Visualizer (Queue &amp; Multi Linked List)</title>
+  <title>TPH-SIM :: Simulasi Antrean dan Penanganan Pasien (Queue &amp; Multi Linked List)</title>
   <style>
     :root {
-      --teal-700: #0f766e;
-      --teal-800: #115e59;
-      --teal-50: #f0fdfa;
-      --blue-600: #2563eb;
-      --sky-600: #0284c7;
-      --red-600: #dc2626;
-      --amber-600: #d97706;
-      --green-600: #16a34a;
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-300: #cbd5e1;
-      --slate-600: #475569;
-      --slate-800: #1e293b;
-      --slate-900: #0f172a;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #e6f4f1;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --normal: #475569;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--slate-100);
-      color: var(--slate-800);
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.45;
     }
 
     header {
-      background: linear-gradient(135deg, var(--teal-700), var(--teal-800));
+      background: var(--accent-dark);
       color: #fff;
       padding: 16px 24px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
     }
 
     .header-inner {
@@ -48,23 +47,24 @@
       gap: 14px;
     }
 
-    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
-    .brand p { font-size: 0.85rem; color: #ccfbf1; margin-top: 2px; }
+    .brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand .subtitle { font-size: 0.86rem; color: #e2f5f2; margin-top: 3px; font-weight: 400; }
+    .inspired { font-size: 0.8rem; opacity: 0.8; display: inline-block; }
 
     .kpi-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
     .kpi {
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(94, 234, 212, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 10px;
-      padding: 6px 14px;
-      min-width: 96px;
+      padding: 6px 12px;
+      min-width: 88px;
       text-align: center;
     }
-    .kpi span { display: block; font-size: 0.68rem; color: #99f6e4; text-transform: uppercase; }
+    .kpi span { display: block; font-size: 0.68rem; color: #ccfbf1; text-transform: uppercase; }
     .kpi strong { font-size: 1rem; color: #fff; }
 
     .container {
@@ -74,8 +74,8 @@
     }
 
     .flow-banner {
-      background: #fff;
-      border: 1px solid var(--slate-300);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 16px;
@@ -93,22 +93,30 @@
       font-size: 0.84rem;
     }
     .step-pill {
-      background: var(--teal-50);
+      background: var(--accent-soft);
       border: 1px solid #99f6e4;
-      color: var(--teal-800);
+      color: var(--accent-dark);
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 600;
     }
     .arrow { color: #94a3b8; font-weight: 700; }
-    .note-badge {
-      font-size: 0.78rem;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 4px 10px;
-      border-radius: 8px;
+    .repo-note {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
+    .repo-note code {
+      background: var(--line);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+    .repo-note a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .repo-note a:hover { text-decoration: underline; }
 
     .main-grid {
       display: grid;
@@ -122,8 +130,8 @@
     }
 
     .panel {
-      background: #fff;
-      border: 1px solid var(--slate-300);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
@@ -132,15 +140,16 @@
     .panel-title {
       font-size: 0.92rem;
       font-weight: 700;
-      color: var(--slate-900);
+      color: var(--ink);
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .progress-wrap {
-      background: var(--slate-200);
+      background: var(--line);
       border-radius: 999px;
       height: 10px;
       overflow: hidden;
@@ -148,25 +157,25 @@
     }
     .progress-fill {
       height: 100%;
-      background: var(--sky-600);
+      background: var(--accent);
       transition: width 0.25s ease;
     }
-    .progress-fill.full { background: var(--red-600); }
-    .progress-fill.ok { background: var(--green-600); }
+    .progress-fill.full { background: var(--danger); }
+    .progress-fill.ok { background: var(--accent); }
 
     .queue-list { display: flex; flex-direction: column; gap: 6px; }
     .q-node {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-300);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
       position: relative;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .q-node:hover { border-color: var(--teal-700); background: var(--teal-50); }
-    .q-node.urgent { border-left: 4px solid var(--red-600); }
-    .q-node.normal { border-left: 4px solid var(--blue-600); }
+    .q-node:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .q-node.urgent { border-left: 4px solid var(--danger); }
+    .q-node.normal { border-left: 4px solid #94a3b8; }
 
     .q-top {
       display: flex;
@@ -180,33 +189,33 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
-      color: #fff;
       display: inline-block;
     }
-    .badge.urgent { background: var(--red-600); }
-    .badge.normal { background: var(--blue-600); }
-    .badge.head { background: var(--teal-700); }
+    .badge.urgent { background: var(--danger); color: #fff; }
+    .badge.normal { background: var(--line); color: var(--normal); }
+    .badge.head { background: var(--accent); color: #fff; }
 
-    .q-meta { font-size: 0.8rem; color: var(--slate-600); display: flex; justify-content: space-between; align-items: center; }
+    .q-meta { font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
     .q-arrow { text-align: center; font-size: 0.78rem; color: #94a3b8; font-weight: 700; }
 
     .rooms-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 12px;
     }
 
     .room-card {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-300);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
       transition: border-color 0.15s;
     }
-    .room-card.selected { border: 2px solid var(--sky-600); }
+    .room-card.selected { border: 2px solid var(--accent); }
     .room-head {
-      background: var(--sky-600);
-      color: #fff;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-bottom: 1px solid var(--line);
       padding: 8px 12px;
       font-weight: 700;
       font-size: 0.88rem;
@@ -215,19 +224,25 @@
       align-items: center;
       cursor: pointer;
     }
-    .room-head.full { background: var(--amber-600); }
+    .room-head.full {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-bottom-color: var(--danger-border);
+    }
     .room-body { padding: 10px 12px; }
     .room-spec {
       font-size: 0.78rem;
-      color: var(--slate-600);
+      color: var(--muted);
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
     .child-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .child-chip {
       background: #fff;
-      border: 1px solid #93c5fd;
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 8px;
       font-size: 0.8rem;
@@ -235,8 +250,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
     }
-    .child-chip.urgent { border-color: #fca5a5; }
+    .child-chip.urgent { border-color: var(--danger-border); }
     .empty-txt { font-size: 0.8rem; color: #94a3b8; text-align: center; padding: 10px 0; }
 
     .tabs {
@@ -247,86 +263,153 @@
     }
     .tab-btn {
       padding: 7px 6px;
-      border: 1px solid var(--slate-300);
-      background: var(--slate-50);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
     .tab-btn.active {
-      background: var(--teal-700);
+      background: var(--accent);
       color: #fff;
-      border-color: var(--teal-700);
+      border-color: var(--accent);
     }
 
     .form-group { margin-bottom: 8px; }
-    .form-group label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--slate-600); margin-bottom: 3px; }
+    .form-group label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
     .form-group input, .form-group select {
       width: 100%;
       padding: 7px 9px;
-      border: 1px solid var(--slate-300);
+      border: 1px solid var(--border);
       border-radius: 7px;
       font-size: 0.85rem;
       background: #fff;
+      color: var(--ink);
     }
 
     .btn {
       width: 100%;
       padding: 8px 10px;
-      border: none;
+      border: 1px solid var(--accent);
       border-radius: 8px;
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
-      background: var(--teal-700);
-      transition: opacity 0.15s;
+      background: var(--accent);
+      transition: background 0.15s, color 0.15s;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn.blue { background: var(--blue-600); }
-    .btn.sky { background: var(--sky-600); }
-    .btn.green { background: var(--green-600); }
-    .btn.red { background: var(--red-600); }
-    .btn.amber { background: var(--amber-600); }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn.secondary {
+      background: #fff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn.secondary:hover { background: var(--accent-soft); }
+    .btn.danger {
+      background: #fff;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn.danger:hover { background: var(--danger-soft); }
+
     .btn-sm {
-      padding: 3px 7px;
+      padding: 3px 8px;
       font-size: 0.72rem;
+      font-weight: 600;
       border-radius: 6px;
-      border: none;
+      border: 1px solid var(--accent);
       cursor: pointer;
       color: #fff;
-      background: var(--green-600);
+      background: var(--accent);
     }
-    .btn-sm.red { background: var(--red-600); }
-    .btn-sm.sky { background: var(--sky-600); }
+    .btn-sm:hover { background: var(--accent-dark); }
+    .btn-sm.secondary {
+      background: #fff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-sm.secondary:hover { background: var(--accent-soft); }
+    .btn-sm.danger {
+      background: #fff;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn-sm.danger:hover { background: var(--danger-soft); }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    hr.sep { border: 0; border-top: 1px solid var(--slate-200); margin: 12px 0; }
+    hr.sep { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 
     .log-box {
       margin-top: 16px;
-      background: var(--slate-900);
+      background: var(--ink);
       color: #e2e8f0;
       border-radius: 12px;
       padding: 12px 16px;
       font-family: Consolas, monospace;
       font-size: 0.82rem;
+      overflow-x: auto;
     }
     .log-title { color: #5eead4; font-weight: 700; margin-bottom: 6px; }
-    .log-entry { padding: 2px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    .log-entry { padding: 3px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
     .log-entry.err { color: #fca5a5; }
     .log-entry.ok { color: #86efac; }
 
+    .guide-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .guide-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .guide-box ol {
+      margin: 10px 0 0 20px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .site-footer {
+      margin: 24px auto 8px;
+      padding: 16px 12px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .site-footer p { margin: 2px 0; }
+    .site-footer strong { color: var(--ink); }
+
     .hidden { display: none; }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 16px; }
+      .brand h1 { font-size: 1.05rem; }
+      .kpi-grid { width: 100%; }
+      .kpi { flex: 1 1 70px; padding: 5px 8px; }
+      .btn-row { grid-template-columns: 1fr; }
+      .rooms-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>TPH-SIM :: Two Point Hospital Interactive Flow Visualizer</h1>
-        <p>Visualisasi Alur Patient Queue (FIFO + Sisip Darurat) &amp; Room Treatment (Multi Linked List)</p>
+        <h1>TPH-SIM :: Simulasi Antrean dan Penanganan Pasien</h1>
+        <p class="subtitle">
+          Visualisasi Patient Queue (FIFO + sisip darurat) &amp; Room Treatment (Multi Linked List).
+          <span class="inspired">Terinspirasi dari mekanik game Two Point Hospital.</span>
+        </p>
       </div>
       <div class="kpi-grid">
         <div class="kpi"><span>Antrean</span><strong id="kpiQueue">0/15</strong></div>
@@ -348,7 +431,11 @@
         <span class="arrow">→</span>
         <span class="step-pill">4. Selesai Treatment</span>
       </div>
-      <span class="note-badge">Pendamping Web dari Implementasi Utama C++ (core/ &amp; tph_sim_gui.exe)</span>
+      <p class="repo-note">
+        Visualisasi web ini melengkapi implementasi utama C++ (folder <code>core/</code>).
+        Kode sumber:
+        <a href="https://github.com/Ayuve/tph-sim" target="_blank" rel="noopener">repository GitHub</a>
+      </p>
     </div>
 
     <div class="main-grid">
@@ -366,7 +453,7 @@
       <section class="panel">
         <div class="panel-title">
           <span>Treatment Rooms (Multi Linked List: Parent → Child)</span>
-          <button class="btn-sm sky" onclick="resetDemo()">Reset Simulasi</button>
+          <button class="btn-sm secondary" onclick="resetDemo()">Reset Simulasi</button>
         </div>
         <div id="roomsGrid" class="rooms-grid"></div>
       </section>
@@ -410,7 +497,7 @@
 
           <hr class="sep" />
 
-          <button class="btn sky" onclick="uiAutoAssign()">Auto-Assign Pasien Terdepan (HEAD)</button>
+          <button class="btn" onclick="uiAutoAssign()">Auto-Assign Pasien Terdepan (HEAD)</button>
           <div class="btn-row">
             <div class="form-group">
               <label>ID Room</label>
@@ -426,12 +513,12 @@
             <input type="number" id="actTuj" placeholder="Misal: 2" />
           </div>
           <div class="btn-row">
-            <button class="btn blue" onclick="uiManualAssign()">Panggil ke Room</button>
-            <button class="btn green" onclick="uiSelesai()">Selesai Treatment</button>
+            <button class="btn" onclick="uiManualAssign()">Panggil ke Room</button>
+            <button class="btn" onclick="uiSelesai()">Selesai Treatment</button>
           </div>
           <div class="btn-row">
-            <button class="btn amber" onclick="uiPindahRoom()">Pindah Antar Room</button>
-            <button class="btn red" onclick="uiBatalAntrean()">Batal Antrean</button>
+            <button class="btn secondary" onclick="uiPindahRoom()">Pindah Antar Room</button>
+            <button class="btn danger" onclick="uiBatalAntrean()">Batal Antrean</button>
           </div>
         </div>
 
@@ -461,7 +548,7 @@
             <label>ID Room yang Dihapus (Harus Kosong)</label>
             <input type="number" id="rDelId" placeholder="Masukkan ID Room" />
           </div>
-          <button class="btn red" onclick="uiHapusRoom()">- Hapus Room</button>
+          <button class="btn danger" onclick="uiHapusRoom()">- Hapus Room</button>
         </div>
 
         <!-- TAB 2 -->
@@ -470,7 +557,7 @@
             <label>Cari Pasien (ID atau Nama)</label>
             <input type="text" id="qSearch" placeholder="Misal: 103 atau Budi" />
           </div>
-          <button class="btn blue" onclick="uiCariPasien()">Cari di Queue &amp; Room</button>
+          <button class="btn" onclick="uiCariPasien()">Cari di Queue &amp; Room</button>
           <div id="searchResult" style="margin-top:10px; font-size:0.82rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"></div>
           <hr class="sep" />
           <div id="statsBox" style="font-size:0.82rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"></div>
@@ -482,6 +569,24 @@
       <div class="log-title">TRACE OPERASI STRUKTUR DATA (C++ EQUIVALENT LOG)</div>
       <div id="logContainer"></div>
     </div>
+
+    <details class="guide-box">
+      <summary>Cara Menggunakan Simulasi (Panduan Singkat)</summary>
+      <ol>
+        <li>Isi <strong>ID Pasien</strong>, <strong>Nama Pasien</strong>, <strong>Penyakit</strong>, dan <strong>Urgensi</strong> (Biasa atau Darurat), lalu klik <em>+ Daftarkan Pasien (Queue)</em>.</li>
+        <li>Pasien berstatus <em>Darurat</em> otomatis disisipkan di depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
+        <li>Klik <em>Auto-Assign Pasien Terdepan</em>, isi <em>ID Room</em> lalu klik <em>Panggil ke Room</em>, atau klik tombol <em>Panggil</em> langsung pada kartu room yang sesuai.</li>
+        <li>Klik <em>Selesai</em> pada pasien di dalam room (atau <em>Selesai Treatment</em>) untuk mengeluarkan pasien dan membebaskan kapasitas room.</li>
+        <li>Gunakan <em>Pindah Antar Room</em> (mengisi <em>ID Room Tujuan</em>), tab <em>Kelola Room</em> untuk menambah/menghapus room, serta tab <em>Cari &amp; Stats</em> untuk pencarian dan ringkasan utilisasi.</li>
+      </ol>
+    </details>
+
+    <footer class="site-footer">
+      <p><strong>TPH-SIM</strong> &copy; 2026 Kelompok 1</p>
+      <p>Eky Ayu Veriska (109102530003) &middot; Dina Fithratul Khilma (109102500008) &middot; Carrissa Asti Widya Artanti (109102500006)</p>
+      <p>Mata Kuliah Struktur Data &middot; Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom</p>
+      <p class="inspired">Terinspirasi dari mekanik pada game Two Point Hospital. Seluruh kode dan tampilan dibuat oleh pencipta di atas.</p>
+    </footer>
   </div>
 
   <script>
@@ -513,7 +618,7 @@
       daftarInternal({ idPasien: 101, namaPasien: "Budi", penyakit: "Umum", urgensi: 1, status: "menunggu" }, true);
       daftarInternal({ idPasien: 102, namaPasien: "Sari", penyakit: "Light-headedness", urgensi: 1, status: "menunggu" }, true);
       daftarInternal({ idPasien: 103, namaPasien: "Andi", penyakit: "Jantung", urgensi: 2, status: "menunggu" }, true);
-      addLog("Simulasi direset dengan seed data Two Point Hospital.", true, "initHospital()");
+      addLog("Simulasi direset dengan data awal sistem.", true, "initHospital()");
       render();
     }
 
@@ -769,7 +874,7 @@
                 <span class="badge ${p.urgensi === 2 ? 'urgent' : 'normal'}">${p.urgensi === 2 ? 'DARURAT' : 'BIASA'}</span>
                 ${idx === 0 ? '<span class="badge head">HEAD</span>' : ''}
               </div>
-              <button class="btn-sm red" onclick="event.stopPropagation(); batalDirect(${p.idPasien})">Batal</button>
+              <button class="btn-sm danger" onclick="event.stopPropagation(); batalDirect(${p.idPasien})">Batal</button>
             </div>
             <strong>[${p.idPasien}] ${p.namaPasien}</strong>
             <div class="q-meta"><span>Penyakit: ${p.penyakit}</span><span>#${idx + 1}</span></div>
@@ -791,7 +896,7 @@
             <div class="room-body">
               <div class="room-spec">
                 <span>Spesialis: <strong>${r.jenisPenyakit}</strong></span>
-                <button class="btn-sm sky" onclick="assignToRoom(${r.idRoom}); render();">Panggil</button>
+                <button class="btn-sm secondary" onclick="assignToRoom(${r.idRoom}); render();">Panggil</button>
               </div>
               <div class="progress-wrap" style="margin-bottom:6px; height:8px;">
                 <div class="progress-fill ${isFull ? 'full' : 'ok'}" style="width:${pct}%"></div>

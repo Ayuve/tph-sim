@@ -122,8 +122,8 @@ void renderDashboard(const Queue& Q, const ListRoom& L, const HospitalStats& sta
     // Header
     std::cout << cCyan() << cBold()
               << "+==============================================================================+\n"
-              << "|              TPH-SIM :: TWO POINT HOSPITAL MANAGEMENT SIMULATOR              |\n"
-              << "|            Struktur Data: Priority Queue (FIFO) & Multi Linked List          |\n"
+              << "|              TPH-SIM :: SIMULASI ANTREAN DAN PENANGANAN PASIEN               |\n"
+              << "| Struktur Data: Queue & Multi Linked List | Kelompok 1 (2026) - Univ. Telkom  |\n"
               << "+==============================================================================+\n"
               << cReset();
 
@@ -219,7 +219,8 @@ void renderMenu() {
               << "  3. Panggil Pasien ke Room    8. Selesaikan Treatment\n"
               << "  4. Lihat Pasien per Room     9. Kelola Room (Tambah / Hapus)\n"
               << "  5. Cari Pasien              10. Statistik Operasional (Sains Data)\n"
-              << "  0. Keluar\n";
+              << "  0. Keluar\n"
+              << cDim() << " Pencipta: Eky Ayu Veriska, Dina Fithratul Khilma, Carrissa Asti Widya Artanti\n" << cReset();
 }
 
 void handleMenuDaftarkanPasien(Queue& Q, const ListRoom& L, HospitalStats& stats,

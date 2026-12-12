@@ -322,7 +322,7 @@ void createControls(HWND hwnd) {
     addLabel(hwnd, "ID Pasien:", px, y + 3, 95, 18, gApp.tabPasienCtrls, gApp.fontNormal);
     gApp.hEditActPid = addEdit(hwnd, ID_EDIT_ACT_PID, "103", px + 100, y, 190, 24, gApp.tabPasienCtrls);
     y += 30;
-    addLabel(hwnd, "Room Tujuan:", px, y + 3, 95, 18, gApp.tabPasienCtrls, gApp.fontNormal);
+    addLabel(hwnd, "Tujuan (Pindah):", px, y + 3, 95, 18, gApp.tabPasienCtrls, gApp.fontNormal);
     gApp.hEditActTuj = addEdit(hwnd, ID_EDIT_ACT_TUJ, "", px + 100, y, 190, 24, gApp.tabPasienCtrls);
     y += 34;
 
@@ -398,14 +398,14 @@ void paintCanvas(HWND hwnd) {
 
     // ================= HEADER BAR =================
     RECT hdrRc = {0, 0, w, 62};
-    drawSolidRect(memDC, hdrRc, RGB(15, 118, 110));
+    drawSolidRect(memDC, hdrRc, RGB(17, 94, 89));
 
-    RECT titleRc = {18, 8, 560, 34};
-    drawTextBox(memDC, "TPH-SIM :: TWO POINT HOSPITAL SIMULATOR", titleRc, gApp.fontTitle,
+    RECT titleRc = {18, 8, 595, 34};
+    drawTextBox(memDC, "TPH-SIM :: SIMULASI ANTREAN & PENANGANAN PASIEN", titleRc, gApp.fontTitle,
                 RGB(255, 255, 255), DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
-    RECT subRc = {18, 34, 560, 54};
-    drawTextBox(memDC, "Replikasi Patient Queue (Priority FIFO) & Room Treatment (Multi Linked List)",
+    RECT subRc = {18, 34, 595, 54};
+    drawTextBox(memDC, "Queue (FIFO + Sisip Darurat) & Multi Linked List  |  Terinspirasi game Two Point Hospital",
                 subRc, gApp.fontSmall, RGB(204, 251, 241), DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     // Live KPI pills di kanan header
@@ -443,7 +443,7 @@ void paintCanvas(HWND hwnd) {
     RECT qBar = {26, 106, 314, 118};
     COLORREF qBarClr = (gApp.antrean.jumlahAntrean >= gApp.antrean.maxKapasitas)
                            ? RGB(220, 38, 38)
-                           : RGB(14, 165, 233);
+                           : RGB(15, 118, 110);
     drawProgressBar(memDC, qBar, gApp.antrean.jumlahAntrean, gApp.antrean.maxKapasitas, qBarClr);
 
     if (isEmpty(gApp.antrean)) {
@@ -470,10 +470,11 @@ void paintCanvas(HWND hwnd) {
             // Badge Urgensi
             RECT badge = {34, cy + 8, 98, cy + 26};
             drawFilledRoundRect(memDC, badge, 6,
-                                urgent ? RGB(220, 38, 38) : RGB(37, 99, 235),
-                                urgent ? RGB(220, 38, 38) : RGB(37, 99, 235));
+                                urgent ? RGB(220, 38, 38) : RGB(226, 232, 240),
+                                urgent ? RGB(220, 38, 38) : RGB(203, 213, 225));
             drawTextBox(memDC, urgent ? "DARURAT" : "BIASA", badge, gApp.fontSmall,
-                        RGB(255, 255, 255), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+                        urgent ? RGB(255, 255, 255) : RGB(71, 85, 105),
+                        DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
             // Nama & ID
             RECT nameRc = {106, cy + 7, 306, cy + 27};
@@ -532,29 +533,31 @@ void paintCanvas(HWND hwnd) {
 
             RECT rCard = {rx, ry, rx + cardW, ry + cardH};
             drawFilledRoundRect(memDC, rCard, 10,
-                                rSelected ? RGB(240, 249, 255) : RGB(248, 250, 252),
-                                rSelected ? RGB(2, 132, 199) : RGB(203, 213, 225));
+                                rSelected ? RGB(240, 253, 250) : RGB(248, 250, 252),
+                                rSelected ? RGB(15, 118, 110) : RGB(203, 213, 225));
 
             HitRoom hr = {rCard, r->info.idRoom};
             gApp.hitRooms.push_back(hr);
 
-            // Top strip room
+            // Top strip room (netral soft-teal, merah lembut saat penuh)
             RECT strip = {rx, ry, rx + cardW, ry + 28};
-            COLORREF stripClr = full ? RGB(217, 119, 6) : RGB(2, 132, 199);
-            drawFilledRoundRect(memDC, strip, 8, stripClr, stripClr);
+            COLORREF stripBg = full ? RGB(254, 242, 242) : RGB(230, 244, 241);
+            COLORREF stripBrd = full ? RGB(252, 165, 165) : RGB(153, 246, 228);
+            COLORREF stripTxtClr = full ? RGB(185, 28, 28) : RGB(17, 94, 89);
+            drawFilledRoundRect(memDC, strip, 8, stripBg, stripBrd);
             RECT stripText = {rx + 8, ry + 4, rx + cardW - 8, ry + 24};
             drawTextBox(memDC, "[" + intToStr(r->info.idRoom) + "] " + r->info.namaRoom,
-                        stripText, gApp.fontBold, RGB(255, 255, 255),
+                        stripText, gApp.fontBold, stripTxtClr,
                         DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
             // Spesialis & kapasitas
             RECT specRc = {rx + 10, ry + 34, rx + cardW - 10, ry + 52};
             drawTextBox(memDC, "Penyakit: " + r->info.jenisPenyakit, specRc, gApp.fontSmall,
-                        RGB(51, 65, 85), DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
+                        RGB(100, 116, 139), DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
 
             RECT rBar = {rx + 10, ry + 55, rx + cardW - 55, ry + 66};
             drawProgressBar(memDC, rBar, r->info.jumlahPasien, r->info.kapasitas,
-                            full ? RGB(217, 119, 6) : RGB(16, 185, 129));
+                            full ? RGB(220, 38, 38) : RGB(15, 118, 110));
 
             RECT capText = {rx + cardW - 50, ry + 52, rx + cardW - 8, ry + 68};
             drawTextBox(memDC, intToStr(r->info.jumlahPasien) + "/" + intToStr(r->info.kapasitas),
@@ -575,8 +578,8 @@ void paintCanvas(HWND hwnd) {
 
                     RECT cBox = {rx + 10, py, rx + cardW - 10, py + 24};
                     drawFilledRoundRect(memDC, cBox, 6,
-                                        pSelected ? RGB(220, 252, 231) : RGB(255, 255, 255),
-                                        urgent ? RGB(248, 113, 113) : RGB(147, 197, 253));
+                                        pSelected ? RGB(230, 244, 241) : RGB(255, 255, 255),
+                                        urgent ? RGB(252, 165, 165) : RGB(203, 213, 225));
 
                     HitPatient hp = {cBox, child->info.idPasien, r->info.idRoom};
                     gApp.hitPatients.push_back(hp);
@@ -584,7 +587,7 @@ void paintCanvas(HWND hwnd) {
                     RECT cText = {rx + 16, py + 3, rx + cardW - 16, py + 21};
                     std::string pLabel = "[" + intToStr(child->info.idPasien) + "] " + child->info.namaPasien;
                     drawTextBox(memDC, pLabel, cText, gApp.fontSmall,
-                                urgent ? RGB(185, 28, 28) : RGB(30, 58, 138),
+                                urgent ? RGB(185, 28, 28) : RGB(15, 23, 42),
                                 DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
                     py += 28;
@@ -622,6 +625,12 @@ void paintCanvas(HWND hwnd) {
     std::string prefix = gApp.lastSuccess ? "[OK] " : "[!] ";
     drawTextBox(memDC, prefix + gApp.lastMessage, stInner, gApp.fontBold, stTxt,
                 DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+    // ================= FOOTER IDENTITAS PENCIPTA (HKI) =================
+    RECT ftrRc = {14, 702, w - 14, 732};
+    drawTextBox(memDC,
+                "TPH-SIM (c) 2026 Kelompok 1: Eky Ayu Veriska, Dina Fithratul Khilma, Carrissa Asti Widya Artanti  |  Struktur Data - Universitas Telkom",
+                ftrRc, gApp.fontSmall, RGB(100, 116, 139), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
     // Salin ke layar
     BitBlt(hdc, 0, 0, w, h, memDC, 0, 0, SRCCOPY);
@@ -963,7 +972,7 @@ int runHospitalGUI(HINSTANCE hInstance, int nCmdShow) {
     AdjustWindowRect(&wr, style, FALSE);
 
     HWND hwnd = CreateWindowExA(
-        0, clsName, "TPH-Sim :: Two Point Hospital Simulator (Queue & Multi Linked List)",
+        0, clsName, "TPH-SIM :: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)",
         style, CW_USEDEFAULT, CW_USEDEFAULT,
         wr.right - wr.left, wr.bottom - wr.top,
         nullptr, nullptr, hInstance, nullptr);
