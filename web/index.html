@@ -1987,9 +1987,8 @@
     }
 
     function closeModal() {
-      ["modalDaftar", "modalAksi", "modalRoom", "modalStats"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add("hidden");
+      document.querySelectorAll(".modal-backdrop").forEach(el => {
+        el.classList.add("hidden");
       });
     }
 
