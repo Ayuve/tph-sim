@@ -1261,7 +1261,7 @@
           <button id="menuBgm" class="menu-item-btn" onclick="toggleBgm()"><span>Musik Latar</span><strong id="lblBgm">OFF</strong></button>
           <button id="menuDs" class="menu-item-btn" onclick="toggleDataStructureMode()"><span>Mode Struktur Data</span><strong id="lblDs">OFF</strong></button>
           <hr class="menu-divider" />
-          <button class="menu-item-btn" onclick="openTitleScreen()"><span>Buka Layar Judul</span><span>&#127968;</span></button>
+          <button class="menu-item-btn" onclick="openTitleScreen()"><span>Halaman Utama</span><span>&#127968;</span></button>
           <button class="menu-item-btn" onclick="playSound('klik'); resetDemo(); closeSettingsMenu();"><span>Reset Simulasi</span><span>&#8635;</span></button>
         </div>
       </div>
@@ -1711,9 +1711,9 @@
     function getDiseaseIcon(penyakit) {
       const p = (penyakit || "").toLowerCase();
       if (p.includes("jantung")) return "assets/ikon/jantung.png";
-      if (p.includes("migrain") || p.includes("saraf") || p.includes("vertigo") || p.includes("balon") || p.includes("kepala")) return "assets/ikon/kepala_balon.png";
-      if (p.includes("alergi") || p.includes("flu") || p.includes("tht") || p.includes("bersin") || p.includes("pelangi")) return "assets/ikon/bersin_pelangi.png";
-      if (p.includes("stres") || p.includes("jiwa") || p.includes("cemas") || p.includes("demam") || p.includes("panggung")) return "assets/ikon/demam_panggung.png";
+      if (p.includes("migrain") || p.includes("saraf") || p.includes("vertigo") || p.includes("balon") || p.includes("kepala")) return "assets/ikon/saraf.svg";
+      if (p.includes("alergi") || p.includes("flu") || p.includes("tht") || p.includes("bersin") || p.includes("pelangi")) return "assets/ikon/tht.svg";
+      if (p.includes("stres") || p.includes("jiwa") || p.includes("cemas") || p.includes("demam") || p.includes("panggung")) return "assets/ikon/jiwa.svg";
       return "assets/ikon/umum.png";
     }
 
