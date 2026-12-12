@@ -70,7 +70,7 @@ g++ -std=c++11 -Wall -Wextra -Icore -Iui main.cpp core/queue.cpp core/mll.cpp co
 
 ## Panduan Penggunaan Menu
 
-Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Cardiology`, `GP's Office`, `De-Lux Clinic`, `Clown Clinic`, `Psychiatry` — terinspirasi dari mekanik *Two Point Hospital*) dan 3 pasien awal di antrean reception.
+Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Poli Jantung`, `Poli Umum`, `Klinik Kepala Balon`, `Klinik Bersin Pelangi`, `Klinik Demam Panggung` — terinspirasi dari mekanik *Two Point Hospital*) dan 3 pasien awal di antrean reception.
 
 | Menu | Fitur | Struktur Data / Subprogram |
 | :--- | :--- | :--- |

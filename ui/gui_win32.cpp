@@ -288,7 +288,7 @@ void createControls(HWND hwnd) {
                                         px + 90, y, 200, 140, hwnd,
                                         reinterpret_cast<HMENU>(ID_COMBO_P_SAKIT), nullptr, nullptr);
     SendMessageA(gApp.hComboPSakit, WM_SETFONT, reinterpret_cast<WPARAM>(gApp.fontNormal), TRUE);
-    const char* diseases[] = {"Umum", "Jantung", "Light-headedness", "Jest Infection", "Mock Star"};
+    const char* diseases[] = {"Umum", "Jantung", "Kepala Balon", "Bersin Pelangi", "Demam Panggung"};
     for (int i = 0; i < 5; ++i) {
         SendMessageA(gApp.hComboPSakit, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(diseases[i]));
     }

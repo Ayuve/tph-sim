@@ -32,17 +32,19 @@
       line-height: 1.45;
     }
 
-    /* ================= TITLE SCREEN OVERLAY ================= */
+    /* ================= TITLE SCREEN OVERLAY (LANDING PAGE) ================= */
     .title-screen {
       position: fixed;
       inset: 0;
       z-index: 1000;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: space-between;
+      padding: 24px 20px 18px;
       background: #bfe3f2 url('assets/background/judul.png') center bottom / cover no-repeat;
       transition: opacity 0.4s ease, visibility 0.4s ease;
+      overflow-y: auto;
     }
     .title-screen.hidden-screen {
       opacity: 0;
@@ -50,37 +52,54 @@
       pointer-events: none;
     }
     .title-card {
-      background: rgba(255, 248, 236, 0.95);
-      border: 4px solid var(--navy);
-      border-radius: 24px;
-      padding: 28px 32px;
-      max-width: 560px;
+      background: rgba(255, 248, 236, 0.93);
+      border: 3px solid var(--navy);
+      border-radius: 22px;
+      padding: 20px 28px;
+      max-width: 600px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
-      backdrop-filter: blur(4px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(6px);
+      margin-top: 8px;
     }
     .title-logo {
-      width: min(320px, 85%);
+      width: min(260px, 75%);
       height: auto;
       display: block;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
     }
     .title-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--navy);
       margin-bottom: 6px;
     }
     .title-card p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--normal);
       margin-bottom: 6px;
     }
+    .title-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .title-pill {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: var(--accent-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
     .title-card .title-inspired {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .start-sprite-btn {
       background: none;
@@ -91,51 +110,60 @@
     }
     .start-sprite-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.04); }
     .start-sprite-btn:active { transform: translateY(2px) scale(0.98); }
-    .start-sprite-btn img { width: 200px; height: auto; display: block; margin: 0 auto; }
-    .title-creators {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 0.78rem;
-      color: var(--muted);
+    .start-sprite-btn img { width: 185px; height: auto; display: block; margin: 0 auto; }
+    .title-footer-bar {
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.76rem;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      margin-top: 12px;
     }
+    .title-footer-bar strong { color: #ffd166; }
 
     /* ================= HEADER & KPI ================= */
     header {
       background: var(--accent-dark);
       color: #fff;
-      padding: 14px 20px;
+      padding: 12px 20px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
     }
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+    }
+    @media (max-width: 1120px) {
+      .header-inner { flex-wrap: wrap; }
     }
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
     .header-mini-logo {
-      height: 44px;
+      height: 40px;
       width: auto;
       display: block;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.2px; }
-    .brand .subtitle { font-size: 0.82rem; color: #e2f5f2; margin-top: 2px; font-weight: 400; }
-    .inspired { font-size: 0.76rem; opacity: 0.85; display: inline-block; }
+    .brand h1 { font-size: 1.04rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand .subtitle { font-size: 0.78rem; color: #e2f5f2; margin-top: 2px; font-weight: 400; }
+    .inspired { font-size: 0.74rem; opacity: 0.85; display: inline-block; }
 
     .header-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .audio-controls {
       display: flex;
@@ -391,7 +419,7 @@
     .stage-lobby {
       position: relative;
       width: 100%;
-      height: 330px;
+      height: 350px;
       background: #8fc1b5 url('assets/background/lobi.png') center bottom / 100% 100% no-repeat;
       overflow: hidden;
     }
@@ -474,15 +502,20 @@
       animation: walkStep 0.28s ease-in-out infinite;
     }
     .actor-sprite {
-      height: 76px;
+      height: 62px;
       width: auto;
       display: block;
       filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.22));
     }
     .actor-emergency-badge {
-      width: 24px;
-      height: 24px;
-      margin-bottom: -4px;
+      width: 26px;
+      height: 26px;
+      margin-bottom: -2px;
+      padding: 2px;
+      background: #fff;
+      border: 2px solid var(--danger);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
       z-index: 2;
       animation: emergencyBlink 0.65s ease-in-out infinite;
     }
@@ -663,6 +696,7 @@
       gap: 6px;
     }
     .room-spec strong { color: var(--ink); }
+    .room-spec button { flex-shrink: 0; white-space: nowrap; }
     .child-list {
       display: flex;
       flex-direction: column;
@@ -753,7 +787,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
+      align-items: center;
     }
     .sprite-btn {
       background: none;
@@ -761,29 +796,40 @@
       padding: 0;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transition: transform 0.12s ease;
+      justify-content: center;
+      transition: transform 0.12s ease, filter 0.12s ease;
     }
-    .sprite-btn:hover { transform: translateY(-2px); }
+    .sprite-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
     .sprite-btn:active { transform: translateY(1px); }
     .sprite-btn img {
       width: 100%;
-      max-width: 145px;
+      max-width: 146px;
       height: auto;
       display: block;
-    }
-    .sprite-btn span {
-      font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 600;
     }
     .sprite-btn.full-width {
       grid-column: 1 / -1;
       margin: 4px 0 2px;
     }
-    .sprite-btn.full-width img { max-width: 190px; }
+    .sprite-btn.full-width img { max-width: 176px; }
+    .btn-pill-danger {
+      width: 100%;
+      max-width: 146px;
+      height: 44px;
+      justify-self: center;
+      border-radius: 999px;
+      border: 2px solid var(--danger);
+      border-bottom: 4px solid #b91c1c;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s;
+    }
+    .btn-pill-danger:hover { background: #fee2e2; transform: translateY(-1px); }
+    .btn-pill-danger:active { transform: translateY(1px); }
 
     .btn-sm {
       border: 1px solid var(--accent);
@@ -846,16 +892,21 @@
     .guide-box li + li { margin-top: 4px; }
 
     .site-footer {
-      margin: 24px auto 8px;
-      padding: 16px 12px 4px;
-      border-top: 1px solid var(--line);
+      margin: 20px auto 4px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.83rem;
-      line-height: 1.6;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
     .site-footer p { margin: 2px 0; }
     .site-footer strong { color: var(--ink); }
+    .site-footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
 
     .hidden { display: none !important; }
 
@@ -877,20 +928,24 @@
   </style>
 </head>
 <body>
-  <!-- LAYAR JUDUL -->
+  <!-- LAYAR JUDUL / LANDING PAGE -->
   <div id="titleScreen" class="title-screen">
     <div class="title-card">
       <img src="assets/ui/logo.png" alt="Logo RS Antre Sehat" class="title-logo" />
       <h2>TPH-SIM: Simulasi Antrean dan Penanganan Pasien</h2>
-      <p>Game Edukasi Struktur Data: <strong>Queue (FIFO + Sisip Darurat)</strong> &amp; <strong>Multi Linked List</strong></p>
+      <p>Simulasi Interaktif Struktur Data <strong>Queue (FIFO + Sisip Darurat)</strong> &amp; <strong>Multi Linked List</strong></p>
+      <div class="title-pills">
+        <span class="title-pill">Priority Queue (FIFO + Darurat)</span>
+        <span class="title-pill">Multi Linked List (5 Ruang Poli)</span>
+        <span class="title-pill">Animasi 2D &amp; Efek Suara</span>
+      </div>
       <p class="title-inspired">Terinspirasi dari mekanik pada game Two Point Hospital.</p>
       <button id="btnStartGame" class="start-sprite-btn" onclick="startGame()" aria-label="Mulai Game Simulasi">
         <img src="assets/ui/tombol_mulai.png" alt="Mulai Simulasi" />
       </button>
-      <div class="title-creators">
-        <strong>Kelompok 1</strong> &middot; Eky Ayu Veriska &middot; Dina Fithratul Khilma &middot; Carrissa Asti Widya Artanti<br />
-        S-1 Sains Data, Universitas Telkom &copy; 2026
-      </div>
+    </div>
+    <div class="title-footer-bar">
+      <strong>TPH-SIM &copy; 2026 Kelompok 1</strong> &middot; Eky Ayu Veriska &middot; Dina Fithratul Khilma &middot; Carrissa Asti Widya Artanti &middot; S-1 Sains Data, Universitas Telkom
     </div>
   </div>
 
@@ -1011,9 +1066,9 @@
             <select id="inPdisease">
               <option value="Umum">Umum</option>
               <option value="Jantung">Jantung</option>
-              <option value="Light-headedness">Light-headedness</option>
-              <option value="Jest Infection">Jest Infection</option>
-              <option value="Mock Star">Mock Star</option>
+              <option value="Kepala Balon">Kepala Balon</option>
+              <option value="Bersin Pelangi">Bersin Pelangi</option>
+              <option value="Demam Panggung">Demam Panggung</option>
             </select>
           </div>
           <div class="form-group">
@@ -1023,9 +1078,8 @@
               <option value="2">2 - Darurat (sisipPrioritas)</option>
             </select>
           </div>
-          <button class="sprite-btn full-width" onclick="uiDaftarPasien()" title="Daftarkan Pasien ke Queue" aria-label="Daftar Pasien">
+          <button class="sprite-btn full-width" onclick="uiDaftarPasien()" title="Daftarkan Pasien ke Antrean" aria-label="Daftarkan Pasien ke Antrean">
             <img src="assets/ui/tombol_daftar.png" alt="Daftar Pasien" />
-            <span>+ Daftarkan Pasien (Queue)</span>
           </button>
 
           <hr class="sep" />
@@ -1047,19 +1101,16 @@
           </div>
 
           <div class="sprite-btn-grid">
-            <button class="sprite-btn" onclick="uiManualAssign()" title="Panggil ke Room">
-              <img src="assets/ui/tombol_panggil.png" alt="Panggil" />
-              <span>Panggil ke ID Room</span>
+            <button class="sprite-btn" onclick="uiManualAssign()" title="Panggil Pasien Terdepan ke ID Room" aria-label="Panggil ke Room">
+              <img src="assets/ui/tombol_panggil.png" alt="Panggil ke Room" />
             </button>
-            <button class="sprite-btn" onclick="uiSelesai()" title="Selesai Treatment">
-              <img src="assets/ui/tombol_selesai.png" alt="Selesai" />
-              <span>Selesai Treatment</span>
+            <button class="sprite-btn" onclick="uiSelesai()" title="Selesai Treatment Pasien" aria-label="Selesai Treatment">
+              <img src="assets/ui/tombol_selesai.png" alt="Selesai Treatment" />
             </button>
-            <button class="sprite-btn" onclick="uiPindahRoom()" title="Pindah Antar Room">
-              <img src="assets/ui/tombol_pindah.png" alt="Pindah" />
-              <span>Pindah Antar Room</span>
+            <button class="sprite-btn" onclick="uiPindahRoom()" title="Pindah Pasien Antar Room" aria-label="Pindah Antar Room">
+              <img src="assets/ui/tombol_pindah.png" alt="Pindah Antar Room" />
             </button>
-            <button class="btn danger" style="align-self:center; height:40px;" onclick="uiBatalAntrean()">Batal Antrean</button>
+            <button class="btn-pill-danger" onclick="uiBatalAntrean()">Batal Antrean</button>
           </div>
         </div>
 
@@ -1123,10 +1174,14 @@
     </details>
 
     <footer class="site-footer">
-      <p><strong>TPH-SIM</strong> &copy; 2026 Kelompok 1</p>
+      <p><strong>TPH-SIM: Simulasi Antrean dan Penanganan Pasien</strong> &copy; 2026 Kelompok 1</p>
       <p>Eky Ayu Veriska &middot; Dina Fithratul Khilma &middot; Carrissa Asti Widya Artanti</p>
       <p>Mata Kuliah Struktur Data &middot; Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom</p>
-      <p class="inspired">Terinspirasi dari mekanik pada game Two Point Hospital. Seluruh kode dan tampilan dibuat oleh pencipta di atas.</p>
+      <p class="inspired">
+        Terinspirasi dari mekanik pada game Two Point Hospital.
+        <a href="https://github.com/Ayuve/tph-sim" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="https://tph-sim-telkom.vercel.app" target="_blank" rel="noopener">tph-sim-telkom.vercel.app</a>
+      </p>
     </footer>
   </div>
 
@@ -1283,16 +1338,16 @@
       const stage = document.getElementById("gameStage");
       const lobby = document.getElementById("stageLobby");
       if (!stage || !lobby || stage.offsetHeight === 0) {
-        return { leftPct: 20 + idx * 9, topPct: 92 };
+        return { leftPct: 14 + idx * 10, topPct: 95 };
       }
       const lobbyTop = lobby.offsetTop;
       const lobbyH = lobby.offsetHeight;
       const row = Math.floor(idx / 8);
       const col = idx % 8;
       const colsInRow = Math.min(8, Math.max(1, total - row * 8));
-      const spacing = colsInRow > 6 ? 9.5 : 10.5;
+      const spacing = colsInRow > 6 ? 9.5 : 11;
       const leftPct = 14 + col * spacing;
-      const footY = lobbyTop + lobbyH * (row === 0 ? 0.90 : 0.98);
+      const footY = lobbyTop + lobbyH * (row === 0 ? 0.95 : 0.99);
       const topPct = (footY / stage.offsetHeight) * 100;
       return { leftPct, topPct };
     }
@@ -1313,8 +1368,8 @@
     function getLobbyFloorPct(leftPct) {
       const stage = document.getElementById("gameStage");
       const lobby = document.getElementById("stageLobby");
-      if (!stage || !lobby || stage.offsetHeight === 0) return { leftPct, topPct: 90 };
-      const footY = lobby.offsetTop + lobby.offsetHeight * 0.90;
+      if (!stage || !lobby || stage.offsetHeight === 0) return { leftPct, topPct: 95 };
+      const footY = lobby.offsetTop + lobby.offsetHeight * 0.95;
       return { leftPct, topPct: (footY / stage.offsetHeight) * 100 };
     }
 
@@ -1414,17 +1469,17 @@
       enteringPids.clear();
       queue = [];
       rooms = [
-        { idRoom: 1, namaRoom: "Cardiology", jenisPenyakit: "Jantung", kapasitas: 1, children: [] },
-        { idRoom: 2, namaRoom: "GP's Office", jenisPenyakit: "Umum", kapasitas: 2, children: [] },
-        { idRoom: 3, namaRoom: "De-Lux Clinic", jenisPenyakit: "Light-headedness", kapasitas: 1, children: [] },
-        { idRoom: 4, namaRoom: "Clown Clinic", jenisPenyakit: "Jest Infection", kapasitas: 2, children: [] },
-        { idRoom: 5, namaRoom: "Psychiatry", jenisPenyakit: "Mock Star", kapasitas: 2, children: [] }
+        { idRoom: 1, namaRoom: "Poli Jantung", jenisPenyakit: "Jantung", kapasitas: 1, children: [] },
+        { idRoom: 2, namaRoom: "Poli Umum", jenisPenyakit: "Umum", kapasitas: 2, children: [] },
+        { idRoom: 3, namaRoom: "Klinik Kepala Balon", jenisPenyakit: "Kepala Balon", kapasitas: 1, children: [] },
+        { idRoom: 4, namaRoom: "Klinik Bersin Pelangi", jenisPenyakit: "Bersin Pelangi", kapasitas: 2, children: [] },
+        { idRoom: 5, namaRoom: "Klinik Demam Panggung", jenisPenyakit: "Demam Panggung", kapasitas: 2, children: [] }
       ];
       stats = { totalTerdaftar: 0, totalDarurat: 0, totalSelesai: 0, totalBatal: 0 };
       logs = [];
 
       daftarInternal({ idPasien: 101, namaPasien: "Budi", penyakit: "Umum", urgensi: 1, status: "menunggu" }, true);
-      daftarInternal({ idPasien: 102, namaPasien: "Sari", penyakit: "Light-headedness", urgensi: 1, status: "menunggu" }, true);
+      daftarInternal({ idPasien: 102, namaPasien: "Sari", penyakit: "Kepala Balon", urgensi: 1, status: "menunggu" }, true);
       daftarInternal({ idPasien: 103, namaPasien: "Andi", penyakit: "Jantung", urgensi: 2, status: "menunggu" }, true);
       addLog("Simulasi direset dengan data awal sistem.", true, "initHospital()");
       setStageToast("Simulasi siap! Antrean awal: Andi (Darurat), Budi, Sari.");

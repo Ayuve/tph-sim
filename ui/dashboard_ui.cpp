@@ -177,8 +177,8 @@ void renderDashboard(const Queue& Q, const ListRoom& L, const HospitalStats& sta
         while (r != nullptr) {
             bool full = (r->info.jumlahPasien >= r->info.kapasitas);
             std::cout << "     " << cYellow() << "[Room " << r->info.idRoom << "] " << cBold()
-                      << std::left << std::setw(15) << r->info.namaRoom << cReset()
-                      << " | Spesialis: " << std::left << std::setw(18) << r->info.jenisPenyakit
+                      << std::left << std::setw(22) << r->info.namaRoom << cReset()
+                      << " | Spesialis: " << std::left << std::setw(15) << r->info.jenisPenyakit
                       << " | " << (full ? cRed() : cGreen())
                       << makeBar(r->info.jumlahPasien, r->info.kapasitas, 8) << " "
                       << r->info.jumlahPasien << "/" << r->info.kapasitas << cReset() << "\n";
@@ -226,7 +226,7 @@ void renderMenu() {
 void handleMenuDaftarkanPasien(Queue& Q, const ListRoom& L, HospitalStats& stats,
                                std::string& msg, bool& ok) {
     std::cout << "\n--- Daftarkan Pasien Baru ---\n";
-    std::cout << cDim() << "Contoh penyakit tersedia di room: Umum, Jantung, Light-headedness, Jest Infection, Mock Star\n" << cReset();
+    std::cout << cDim() << "Contoh penyakit tersedia di room: Umum, Jantung, Kepala Balon, Bersin Pelangi, Demam Panggung\n" << cReset();
     Pasien P;
     P.idPasien = readInt("ID Pasien (angka unik): ");
     P.namaPasien = readLine("Nama Pasien           : ");
