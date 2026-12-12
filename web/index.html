@@ -183,9 +183,27 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      gap: 8px;
       flex-shrink: 1;
       min-width: 0;
     }
+    .header-guide-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .header-guide-btn:hover { background: rgba(255, 255, 255, 0.28); }
     .settings-btn {
       width: 38px;
       height: 38px;
@@ -939,8 +957,8 @@
       font-weight: 600;
     }
     .arrow { color: #94a3b8; font-weight: 700; }
-    .guide-box ol { margin: 8px 0 6px 20px; line-height: 1.6; }
-    .guide-box li + li { margin-top: 3px; }
+    .guide-list { margin: 8px 0 6px 20px; line-height: 1.6; font-size: 0.83rem; color: var(--normal); }
+    .guide-list li + li { margin-top: 4px; }
     .guide-repo { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
     .guide-repo a { color: var(--accent); font-weight: 600; text-decoration: none; }
     .guide-repo a:hover { text-decoration: underline; }
@@ -974,6 +992,8 @@
       .kpi-pill span { font-size: 0.65rem; }
       .kpi-pill strong { font-size: 0.75rem; }
       .settings-btn { width: 34px; height: 34px; font-size: 1rem; }
+      .header-guide-btn { width: 34px; height: 34px; padding: 0; justify-content: center; font-size: 0.92rem; }
+      .header-guide-btn .guide-btn-label { display: none; }
       .container { padding: 0 8px; margin-top: 8px; }
       .stage-rooms-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .door-wrap { width: 44px; height: 58px; }
@@ -1232,6 +1252,9 @@
       </div>
 
       <div class="header-right">
+        <button id="btnGuide" class="header-guide-btn" onclick="playSound('klik'); openModal('modalCaraMain')" aria-label="Cara Main &amp; Alur Struktur Data" title="Cara Main &amp; Alur Struktur Data">
+          <span aria-hidden="true" style="font-weight:900; font-size:0.95rem; line-height:1;">?</span><span class="guide-btn-label">Cara Main</span>
+        </button>
         <button id="btnSettings" class="settings-btn" onclick="toggleSettingsMenu(event)" aria-label="Pengaturan" title="Pengaturan">&#9881;</button>
         <div id="settingsMenu" class="settings-menu hidden">
           <button id="menuSfx" class="menu-item-btn" onclick="toggleSfx()"><span>Efek Suara (SFX)</span><strong id="lblSfx">ON</strong></button>
@@ -1460,6 +1483,33 @@
       </div>
     </div>
 
+    <!-- MODAL POP-UP 5: CARA MAIN & ALUR STRUKTUR DATA -->
+    <div id="modalCaraMain" class="modal-backdrop hidden" onclick="backdropClose(event, 'modalCaraMain')">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>&#10067; Cara Main &amp; Alur Struktur Data</h3>
+          <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="guide-flow">
+          <span class="step-pill">1. Daftar (Queue)</span><span class="arrow">&rarr;</span>
+          <span class="step-pill">2. Darurat Sisip Depan</span><span class="arrow">&rarr;</span>
+          <span class="step-pill">3. Masuk Room (MLL)</span><span class="arrow">&rarr;</span>
+          <span class="step-pill">4. Selesai Treatment</span>
+        </div>
+        <ol class="guide-list">
+          <li>Klik bubble chat <em>+ Daftar Pasien</em> di atas Resepsionis untuk mengisi data pasien baru. Pasien berstatus <em>Darurat</em> otomatis menyalip ke depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
+          <li><strong>Pemanggilan otomatis:</strong> klik <em>Auto-Assign HEAD</em> agar sistem otomatis mencarikan room dengan penyakit cocok dan kapasitas tersedia untuk pasien terdepan.</li>
+          <li><strong>Pemanggilan ke room tertentu:</strong> klik <em>Panggil</em> langsung pada pintu room yang sesuai, atau klik pasien/tombol <em>Aksi Pasien / Room</em> untuk memilih room tujuan.</li>
+          <li>Klik tombol <em>Selesai</em> pada pasien di dalam room untuk memunculkan tanda centang, mengeluarkan pasien, dan membebaskan kapasitas room.</li>
+          <li>Gunakan <em>Kelola Room</em> untuk tambah/hapus room atau ubah kapasitas, <em>Cari &amp; Stats</em> untuk statistik RS, serta ikon pengaturan (&#9881;) untuk menyalakan <em>Mode Struktur Data</em>.</li>
+        </ol>
+        <p class="guide-repo">
+          Alur logika sama dengan implementasi C++ (<code>core/</code>). Kode sumber:
+          <a href="https://github.com/Ayuve/tph-sim" target="_blank" rel="noopener">github.com/Ayuve/tph-sim</a>
+        </p>
+      </div>
+    </div>
+
     <!-- MODE STRUKTUR DATA (DISEMBUNYIKAN SECARA DEFAULT, AKTIF DARI TOMBOL PENGATURAN) -->
     <section id="dsSection" class="ds-section hidden">
       <div class="ds-grid">
@@ -1485,28 +1535,6 @@
         <div id="logContainer"></div>
       </div>
     </section>
-
-    <!-- PANDUAN CARA MAIN -->
-    <details class="guide-box">
-      <summary>Cara Main &amp; Alur Struktur Data</summary>
-      <div class="guide-flow">
-        <span class="step-pill">1. Daftar (Queue)</span><span class="arrow">&rarr;</span>
-        <span class="step-pill">2. Darurat Sisip Depan</span><span class="arrow">&rarr;</span>
-        <span class="step-pill">3. Masuk Room (MLL)</span><span class="arrow">&rarr;</span>
-        <span class="step-pill">4. Selesai Treatment</span>
-      </div>
-      <ol>
-        <li>Klik bubble chat <em>+ Daftar Pasien</em> di atas Resepsionis untuk mengisi data pasien baru. Pasien berstatus <em>Darurat</em> otomatis menyalip ke depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
-        <li><strong>Pemanggilan otomatis:</strong> klik <em>Auto-Assign HEAD</em> agar sistem otomatis mencarikan room dengan penyakit cocok dan kapasitas tersedia untuk pasien terdepan.</li>
-        <li><strong>Pemanggilan ke room tertentu:</strong> klik <em>Panggil</em> langsung pada pintu room yang sesuai, atau klik pasien/tombol <em>Aksi Pasien / Room</em> untuk memilih room tujuan.</li>
-        <li>Klik tombol <em>Selesai</em> pada pasien di dalam room untuk memunculkan tanda centang, mengeluarkan pasien, dan membebaskan kapasitas room.</li>
-        <li>Gunakan <em>Kelola Room</em> untuk tambah/hapus room atau ubah kapasitas, <em>Cari &amp; Stats</em> untuk statistik RS, serta ikon pengaturan (&#9881;) untuk menyalakan <em>Mode Struktur Data</em>.</li>
-      </ol>
-      <p class="guide-repo">
-        Alur logika sama dengan implementasi C++ (<code>core/</code>). Kode sumber:
-        <a href="https://github.com/Ayuve/tph-sim" target="_blank" rel="noopener">github.com/Ayuve/tph-sim</a>
-      </p>
-    </details>
 
     <footer class="site-footer">
       <p><strong>RS Antre Sehat: Simulasi Antrean dan Penanganan Pasien</strong> &copy; 2026 Kelompok 1</p>
