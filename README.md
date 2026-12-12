@@ -1,6 +1,6 @@
 # TPH-SIM: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)
 
-Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom Purwokerto (2026).
+Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom(2026).
 
 Aplikasi simulasi antrean pasien dan penanganan ruang perawatan rumah sakit yang terinspirasi dari mekanik pada game **Two Point Hospital**:
 1. **Patient Queue** menggunakan struktur data **Linked List Queue** dengan sisip prioritas (pasien darurat didahulukan, urutan FIFO antar tingkat urgensi tetap terjaga) serta batas kapasitas maksimal antrean.
