@@ -20,6 +20,8 @@
       --danger-soft: #fef2f2;
       --danger-border: #fca5a5;
       --normal: #475569;
+      --cream: #fff8ec;
+      --navy: #2f3a56;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,13 +32,81 @@
       line-height: 1.45;
     }
 
+    /* ================= TITLE SCREEN OVERLAY ================= */
+    .title-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #bfe3f2 url('assets/background/judul.png') center bottom / cover no-repeat;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .title-screen.hidden-screen {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .title-card {
+      background: rgba(255, 248, 236, 0.95);
+      border: 4px solid var(--navy);
+      border-radius: 24px;
+      padding: 28px 32px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(4px);
+    }
+    .title-logo {
+      width: min(320px, 85%);
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+    }
+    .title-card h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .title-card p {
+      font-size: 0.9rem;
+      color: var(--normal);
+      margin-bottom: 6px;
+    }
+    .title-card .title-inspired {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .start-sprite-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .start-sprite-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.04); }
+    .start-sprite-btn:active { transform: translateY(2px) scale(0.98); }
+    .start-sprite-btn img { width: 200px; height: auto; display: block; margin: 0 auto; }
+    .title-creators {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ================= HEADER & KPI ================= */
     header {
       background: var(--accent-dark);
       color: #fff;
-      padding: 16px 24px;
+      padding: 14px 20px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
     }
-
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
@@ -44,12 +114,47 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-mini-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand .subtitle { font-size: 0.82rem; color: #e2f5f2; margin-top: 2px; font-weight: 400; }
+    .inspired { font-size: 0.76rem; opacity: 0.85; display: inline-block; }
 
-    .brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2px; }
-    .brand .subtitle { font-size: 0.86rem; color: #e2f5f2; margin-top: 3px; font-weight: 400; }
-    .inspired { font-size: 0.8rem; opacity: 0.8; display: inline-block; }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hud-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .hud-btn.muted { opacity: 0.65; }
 
     .kpi-grid {
       display: flex;
@@ -60,16 +165,16 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 10px;
-      padding: 6px 12px;
-      min-width: 88px;
+      padding: 5px 11px;
+      min-width: 82px;
       text-align: center;
     }
-    .kpi span { display: block; font-size: 0.68rem; color: #ccfbf1; text-transform: uppercase; }
-    .kpi strong { font-size: 1rem; color: #fff; }
+    .kpi span { display: block; font-size: 0.66rem; color: #ccfbf1; text-transform: uppercase; }
+    .kpi strong { font-size: 0.96rem; color: #fff; }
 
     .container {
       max-width: 1280px;
-      margin: 16px auto;
+      margin: 14px auto;
       padding: 0 16px 24px;
     }
 
@@ -77,8 +182,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -89,42 +194,347 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
+      gap: 6px;
+      font-size: 0.8rem;
     }
     .step-pill {
       background: var(--accent-soft);
       border: 1px solid #99f6e4;
       color: var(--accent-dark);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
     .arrow { color: #94a3b8; font-weight: 700; }
-    .repo-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .repo-note code {
-      background: var(--line);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--ink);
-    }
-    .repo-note a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
+    .repo-note { font-size: 0.8rem; color: var(--muted); }
+    .repo-note code { background: var(--line); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+    .repo-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
     .repo-note a:hover { text-decoration: underline; }
 
+    /* ================= 2D GAME STAGE ================= */
+    .game-stage-wrap {
+      background: var(--cream);
+      border: 3px solid var(--navy);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .stage-topbar {
+      background: var(--navy);
+      color: var(--cream);
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .stage-toast {
+      background: rgba(255, 209, 102, 0.18);
+      border: 1px solid #ffd166;
+      color: #ffd166;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .stage-toast.urgent {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: #fca5a5;
+      color: #fecaca;
+    }
+
+    #gameStage {
+      position: relative;
+      width: 100%;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    /* Zona Atas: Koridor Ruang Perawatan */
+    .stage-corridor {
+      position: relative;
+      background: linear-gradient(180deg, #fbebd5 0%, #fbebd5 68%, #e0a98a 68%, #e0a98a 70%, #f2d3b3 70%, #f2d3b3 92%, #5e8f87 92%, #8fc1b5 95%);
+      padding: 14px 14px 12px;
+      border-bottom: 4px solid #5e8f87;
+    }
+    .corridor-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stage-rooms-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .stage-room {
+      position: relative;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stage-room:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .stage-room.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .stage-room-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .stage-disease-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .stage-room-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      text-align: left;
+    }
+    .stage-room-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .door-wrap {
+      position: relative;
+      width: 84px;
+      height: 118px;
+      margin: 4px auto 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .door-sprite {
+      height: 114px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.12));
+    }
+    .doctor-sprite {
+      position: absolute;
+      right: -14px;
+      bottom: 2px;
+      height: 76px;
+      width: auto;
+      animation: idleBob 1.7s ease-in-out infinite;
+      filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.18));
+      pointer-events: none;
+    }
+    .done-pop {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      z-index: 25;
+      animation: popDone 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .stage-room-cap {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 5px;
+    }
+    .stage-room-cap.full {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .stage-room-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-room-patient {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 6px;
+      font-size: 0.7rem;
+    }
+    .stage-room-patient.urgent { border-color: var(--danger-border); background: var(--danger-soft); }
+
+    /* Zona Bawah: Lobi Utama */
+    .stage-lobby {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background: #8fc1b5 url('assets/background/lobi.png') center bottom / 100% 100% no-repeat;
+      overflow: hidden;
+    }
+    .board-overlay {
+      position: absolute;
+      left: 50%;
+      top: 23.5%;
+      transform: translateX(-50%);
+      width: 12.5%;
+      min-width: 82px;
+      text-align: center;
+      color: #ffd166;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 1.9vw, 1.45rem);
+      letter-spacing: 1px;
+      background: #1f2740;
+      padding: 2px 4px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .board-overlay.urgent { color: #fca5a5; }
+    .board-subname {
+      display: block;
+      font-size: 0.56rem;
+      color: #8fe3cf;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .receptionist-sprite {
+      position: absolute;
+      left: 48.5%;
+      top: 39%;
+      transform: translateX(-50%);
+      height: 22%;
+      width: auto;
+      z-index: 3;
+      animation: idleBob 1.9s ease-in-out infinite;
+      pointer-events: none;
+      clip-path: inset(0 0 24% 0);
+    }
+
+    /* Layer Aktor 2D (Melintasi Lobi <-> Koridor) */
+    #stageActorLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .actor-patient {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .actor-patient.walking { z-index: 35; }
+    .actor-patient.entering { opacity: 0; }
+    .actor-patient.entering.entered { opacity: 1; }
+    .actor-patient.shrinking {
+      opacity: 0;
+      transform: translate(-50%, -100%) scale(0.72);
+    }
+    .actor-sprite-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .actor-patient.idle .actor-sprite-wrap {
+      animation: idleBob 1.5s ease-in-out infinite;
+    }
+    .actor-patient.walking .actor-sprite-wrap {
+      animation: walkStep 0.28s ease-in-out infinite;
+    }
+    .actor-sprite {
+      height: 76px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.22));
+    }
+    .actor-emergency-badge {
+      width: 24px;
+      height: 24px;
+      margin-bottom: -4px;
+      z-index: 2;
+      animation: emergencyBlink 0.65s ease-in-out infinite;
+    }
+    .actor-done-badge {
+      width: 24px;
+      height: 24px;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+    .actor-tag {
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .actor-tag.head { background: var(--accent-dark); border: 1px solid #99f6e4; }
+    .actor-tag.urgent { background: var(--danger); }
+    .actor-tag img { width: 12px; height: 12px; object-fit: contain; }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes walkStep {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    @keyframes emergencyBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(1.18); }
+    }
+    @keyframes popDone {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.3); }
+      70% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    /* ================= MAIN 3-COLUMN GRID ================= */
     .main-grid {
       display: grid;
       grid-template-columns: 300px 1fr 330px;
       gap: 16px;
       align-items: start;
     }
-
     @media (max-width: 1060px) {
       .main-grid { grid-template-columns: 1fr; }
     }
@@ -132,6 +542,7 @@
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
       border-radius: 12px;
       padding: 14px;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
@@ -142,6 +553,8 @@
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -153,7 +566,7 @@
       border-radius: 999px;
       height: 10px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .progress-fill {
       height: 100%;
@@ -161,113 +574,136 @@
       transition: width 0.25s ease;
     }
     .progress-fill.full { background: var(--danger); }
-    .progress-fill.ok { background: var(--accent); }
 
-    .queue-list { display: flex; flex-direction: column; gap: 6px; }
-    .q-node {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      position: relative;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 440px;
+      overflow-y: auto;
     }
-    .q-node:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .q-node.urgent { border-left: 4px solid var(--danger); }
-    .q-node.normal { border-left: 4px solid #94a3b8; }
-
+    .q-node {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--normal);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .q-node:hover { transform: translateX(2px); border-color: var(--accent); }
+    .q-node.urgent { border-left-color: var(--danger); background: var(--danger-soft); }
     .q-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
     }
     .badge {
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
     }
     .badge.urgent { background: var(--danger); color: #fff; }
     .badge.normal { background: var(--line); color: var(--normal); }
     .badge.head { background: var(--accent); color: #fff; }
-
-    .q-meta { font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
-    .q-arrow { text-align: center; font-size: 0.78rem; color: #94a3b8; font-weight: 700; }
-
-    .rooms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .room-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: border-color 0.15s;
-    }
-    .room-card.selected { border: 2px solid var(--accent); }
-    .room-head {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border-bottom: 1px solid var(--line);
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
+    .q-meta {
+      font-size: 0.78rem;
+      color: var(--normal);
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    .q-arrow { text-align: center; color: #94a3b8; font-size: 0.74rem; line-height: 1; }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .room-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .room-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25);
+    }
+    .room-head {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
+      border-bottom: 1px solid #cce7e2;
     }
     .room-head.full {
       background: var(--danger-soft);
       color: var(--danger);
       border-bottom-color: var(--danger-border);
     }
-    .room-body { padding: 10px 12px; }
+    .room-body { padding: 10px; }
     .room-spec {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
-    .child-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .room-spec strong { color: var(--ink); }
+    .child-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 44px;
+    }
     .child-chip {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       cursor: pointer;
     }
-    .child-chip.urgent { border-color: var(--danger-border); }
-    .empty-txt { font-size: 0.8rem; color: #94a3b8; text-align: center; padding: 10px 0; }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
+    .child-chip.urgent {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
     }
+    .empty-txt {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-style: italic;
+      padding: 6px 0;
+      text-align: center;
+    }
+
+    /* ================= FORM & SPRITE BUTTONS ================= */
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
-      padding: 7px 6px;
+      flex: 1;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink);
-      border-radius: 8px;
-      font-size: 0.8rem;
+      color: var(--normal);
+      padding: 7px 6px;
+      border-radius: 7px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -277,145 +713,212 @@
       border-color: var(--accent);
     }
 
-    .form-group { margin-bottom: 8px; }
-    .form-group label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
-    .form-group input, .form-group select {
+    .form-group { margin-bottom: 9px; }
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--normal); margin-bottom: 3px; }
+    input, select {
       width: 100%;
       padding: 7px 9px;
       border: 1px solid var(--border);
       border-radius: 7px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: #fff;
       color: var(--ink);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
     }
 
     .btn {
       width: 100%;
-      padding: 8px 10px;
       border: 1px solid var(--accent);
       border-radius: 8px;
-      font-size: 0.83rem;
+      padding: 8px 10px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
       background: var(--accent);
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
     }
     .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-    .btn.secondary {
-      background: #fff;
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+    .btn:active { transform: scale(0.99); }
+    .btn.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
     .btn.secondary:hover { background: var(--accent-soft); }
-    .btn.danger {
-      background: #fff;
-      color: var(--danger);
-      border-color: var(--danger);
-    }
+    .btn.danger { background: #fff; color: var(--danger); border: 1px solid var(--danger); }
     .btn.danger:hover { background: var(--danger-soft); }
 
-    .btn-sm {
-      padding: 3px 8px;
-      font-size: 0.72rem;
+    .sprite-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sprite-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.12s ease;
+    }
+    .sprite-btn:hover { transform: translateY(-2px); }
+    .sprite-btn:active { transform: translateY(1px); }
+    .sprite-btn img {
+      width: 100%;
+      max-width: 145px;
+      height: auto;
+      display: block;
+    }
+    .sprite-btn span {
+      font-size: 0.68rem;
+      color: var(--muted);
       font-weight: 600;
-      border-radius: 6px;
+    }
+    .sprite-btn.full-width {
+      grid-column: 1 / -1;
+      margin: 4px 0 2px;
+    }
+    .sprite-btn.full-width img { max-width: 190px; }
+
+    .btn-sm {
       border: 1px solid var(--accent);
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      font-weight: 600;
       cursor: pointer;
       color: #fff;
       background: var(--accent);
     }
     .btn-sm:hover { background: var(--accent-dark); }
-    .btn-sm.secondary {
-      background: #fff;
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+    .btn-sm.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
     .btn-sm.secondary:hover { background: var(--accent-soft); }
-    .btn-sm.danger {
-      background: #fff;
-      color: var(--danger);
-      border-color: var(--danger);
-    }
+    .btn-sm.danger { background: #fff; color: var(--danger); border: 1px solid var(--danger); }
     .btn-sm.danger:hover { background: var(--danger-soft); }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    hr.sep { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px; }
+    .sep { border: none; border-top: 1px solid var(--line); margin: 12px 0; }
 
     .log-box {
       margin-top: 16px;
       background: var(--ink);
       color: #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-family: Consolas, monospace;
-      font-size: 0.82rem;
-      overflow-x: auto;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.8rem;
+      max-height: 165px;
+      overflow-y: auto;
     }
-    .log-title { color: #5eead4; font-weight: 700; margin-bottom: 6px; }
-    .log-entry { padding: 3px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    .log-title {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-weight: 700;
+    }
+    .log-entry { padding: 2px 0; }
+    .log-entry.ok { color: #5eead4; }
     .log-entry.err { color: #fca5a5; }
-    .log-entry.ok { color: #86efac; }
 
     .guide-box {
       margin-top: 16px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 12px 16px;
-      font-size: 0.86rem;
-      color: var(--muted);
+      font-size: 0.85rem;
+      color: var(--normal);
     }
     .guide-box summary {
       cursor: pointer;
       font-weight: 700;
       color: var(--accent-dark);
+      outline: none;
     }
-    .guide-box ol {
-      margin: 10px 0 0 20px;
-      line-height: 1.65;
-      color: var(--ink);
-    }
+    .guide-box ol { margin: 10px 0 2px 20px; line-height: 1.65; }
+    .guide-box li + li { margin-top: 4px; }
 
     .site-footer {
       margin: 24px auto 8px;
-      padding: 16px 12px;
+      padding: 16px 12px 4px;
       border-top: 1px solid var(--line);
       text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       line-height: 1.6;
     }
     .site-footer p { margin: 2px 0; }
     .site-footer strong { color: var(--ink); }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
 
     @media (max-width: 640px) {
-      header { padding: 14px 16px; }
-      .brand h1 { font-size: 1.05rem; }
-      .kpi-grid { width: 100%; }
-      .kpi { flex: 1 1 70px; padding: 5px 8px; }
-      .btn-row { grid-template-columns: 1fr; }
+      header { padding: 12px 14px; }
+      .header-mini-logo { height: 34px; }
+      .brand h1 { font-size: 1rem; }
+      .kpi { flex: 1 1 70px; min-width: 68px; padding: 5px 8px; }
+      .container { padding: 0 10px 20px; }
+      .stage-rooms-row { grid-template-columns: repeat(2, 1fr); }
+      .stage-lobby { height: 220px; }
+      .actor-sprite { height: 54px; }
+      .door-wrap { width: 68px; height: 92px; }
+      .door-sprite { height: 88px; }
+      .doctor-sprite { height: 56px; right: -8px; }
       .rooms-grid { grid-template-columns: 1fr; }
+      .btn-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- LAYAR JUDUL -->
+  <div id="titleScreen" class="title-screen">
+    <div class="title-card">
+      <img src="assets/ui/logo.png" alt="Logo RS Antre Sehat" class="title-logo" />
+      <h2>TPH-SIM: Simulasi Antrean dan Penanganan Pasien</h2>
+      <p>Game Edukasi Struktur Data: <strong>Queue (FIFO + Sisip Darurat)</strong> &amp; <strong>Multi Linked List</strong></p>
+      <p class="title-inspired">Terinspirasi dari mekanik pada game Two Point Hospital.</p>
+      <button id="btnStartGame" class="start-sprite-btn" onclick="startGame()" aria-label="Mulai Game Simulasi">
+        <img src="assets/ui/tombol_mulai.png" alt="Mulai Simulasi" />
+      </button>
+      <div class="title-creators">
+        <strong>Kelompok 1</strong> &middot; Eky Ayu Veriska &middot; Dina Fithratul Khilma &middot; Carrissa Asti Widya Artanti<br />
+        S-1 Sains Data, Universitas Telkom &copy; 2026
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <h1>TPH-SIM :: Simulasi Antrean dan Penanganan Pasien</h1>
-        <p class="subtitle">
-          Visualisasi Patient Queue (FIFO + sisip darurat) &amp; Room Treatment (Multi Linked List).
-          <span class="inspired">Terinspirasi dari mekanik game Two Point Hospital.</span>
-        </p>
+      <div class="brand-row">
+        <img src="assets/ui/logo.png" alt="RS Antre Sehat" class="header-mini-logo" />
+        <div class="brand">
+          <h1>TPH-SIM :: Simulasi Antrean dan Penanganan Pasien</h1>
+          <div class="subtitle">
+            Visualisasi Patient Queue (FIFO + sisip darurat) &amp; Room Treatment (Multi Linked List).
+            <span class="inspired">Terinspirasi dari mekanik game Two Point Hospital.</span>
+          </div>
+        </div>
       </div>
-      <div class="kpi-grid">
-        <div class="kpi"><span>Antrean</span><strong id="kpiQueue">0/15</strong></div>
-        <div class="kpi"><span>Ditangani</span><strong id="kpiTreated">0/0</strong></div>
-        <div class="kpi"><span>Selesai</span><strong id="kpiDone">0</strong></div>
-        <div class="kpi"><span>Utilisasi</span><strong id="kpiUtil">0%</strong></div>
+
+      <div class="header-right">
+        <div class="audio-controls">
+          <button id="btnToggleSfx" class="hud-btn" onclick="toggleSfx()">🔊 SFX: ON</button>
+          <button id="btnToggleBgm" class="hud-btn muted" onclick="toggleBgm()">🎵 Musik: OFF</button>
+          <button class="hud-btn" onclick="openTitleScreen()">🏠 Layar Judul</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>Antrean</span><strong id="kpiQueue">0/15</strong></div>
+          <div class="kpi"><span>Ditangani</span><strong id="kpiTreated">0/0</strong></div>
+          <div class="kpi"><span>Selesai</span><strong id="kpiDone">0</strong></div>
+          <div class="kpi"><span>Utilisasi</span><strong id="kpiUtil">0.0%</strong></div>
+        </div>
       </div>
     </div>
   </header>
@@ -423,20 +926,47 @@
   <div class="container">
     <div class="flow-banner">
       <div class="flow-steps">
-        <span class="step-pill">1. Daftarkan Pasien</span>
-        <span class="arrow">→</span>
-        <span class="step-pill">2. Antrean Reception (Queue / Sisip Darurat)</span>
-        <span class="arrow">→</span>
-        <span class="step-pill">3. Masuk Room (Multi Linked List)</span>
-        <span class="arrow">→</span>
+        <span class="step-pill">1. Daftar (Queue)</span><span class="arrow">→</span>
+        <span class="step-pill">2. Darurat Sisip Depan</span><span class="arrow">→</span>
+        <span class="step-pill">3. Masuk Room (MLL)</span><span class="arrow">→</span>
         <span class="step-pill">4. Selesai Treatment</span>
       </div>
       <p class="repo-note">
-        Visualisasi web ini melengkapi implementasi utama C++ (folder <code>core/</code>).
+        Alur sama persis dengan implementasi utama C++ (<code>core/</code>).
         Kode sumber:
         <a href="https://github.com/Ayuve/tph-sim" target="_blank" rel="noopener">repository GitHub</a>
       </p>
     </div>
+
+    <!-- ARENA GAME 2D INTERAKTIF -->
+    <section class="game-stage-wrap">
+      <div class="stage-topbar">
+        <span>🏥 ARENA SIMULASI RUMAH SAKIT (RS ANTRE SEHAT)</span>
+        <span id="stageToast" class="stage-toast">Siap menerima pasien...</span>
+      </div>
+      <div id="gameStage">
+        <!-- KORIDOR RUANG PERAWATAN -->
+        <div class="stage-corridor">
+          <div class="corridor-label">
+            <span>Koridor Ruang Perawatan (Multi Linked List: Parent Room → Child Pasien)</span>
+            <span>Klik pintu untuk pilih/panggil · Klik Selesai saat pasien selesai</span>
+          </div>
+          <div id="stageRoomsRow" class="stage-rooms-row"></div>
+        </div>
+
+        <!-- LOBI RESEPSIONIS -->
+        <div id="stageLobby" class="stage-lobby">
+          <div id="boardOverlay" class="board-overlay">
+            <span id="boardNumber">- -</span>
+            <span id="boardName" class="board-subname">KOSONG</span>
+          </div>
+          <img src="assets/karakter/resepsionis.png" alt="Resepsionis" class="receptionist-sprite" />
+        </div>
+
+        <!-- LAYER AKTOR BERGERAK 2D -->
+        <div id="stageActorLayer"></div>
+      </div>
+    </section>
 
     <div class="main-grid">
       <!-- PANEL KIRI: QUEUE -->
@@ -453,7 +983,7 @@
       <section class="panel">
         <div class="panel-title">
           <span>Treatment Rooms (Multi Linked List: Parent → Child)</span>
-          <button class="btn-sm secondary" onclick="resetDemo()">Reset Simulasi</button>
+          <button class="btn-sm secondary" onclick="playSound('klik'); resetDemo()">Reset Simulasi</button>
         </div>
         <div id="roomsGrid" class="rooms-grid"></div>
       </section>
@@ -461,9 +991,9 @@
       <!-- PANEL KANAN: KONTROL -->
       <section class="panel">
         <div class="tabs">
-          <button id="tabBtn0" class="tab-btn active" onclick="setTab(0)">Pasien</button>
-          <button id="tabBtn1" class="tab-btn" onclick="setTab(1)">Kelola Room</button>
-          <button id="tabBtn2" class="tab-btn" onclick="setTab(2)">Cari &amp; Stats</button>
+          <button id="tabBtn0" class="tab-btn active" onclick="playSound('klik'); setTab(0)">Pasien</button>
+          <button id="tabBtn1" class="tab-btn" onclick="playSound('klik'); setTab(1)">Kelola Room</button>
+          <button id="tabBtn2" class="tab-btn" onclick="playSound('klik'); setTab(2)">Cari &amp; Stats</button>
         </div>
 
         <!-- TAB 0 -->
@@ -493,12 +1023,15 @@
               <option value="2">2 - Darurat (sisipPrioritas)</option>
             </select>
           </div>
-          <button class="btn" onclick="uiDaftarPasien()">+ Daftarkan Pasien (Queue)</button>
+          <button class="sprite-btn full-width" onclick="uiDaftarPasien()" title="Daftarkan Pasien ke Queue" aria-label="Daftar Pasien">
+            <img src="assets/ui/tombol_daftar.png" alt="Daftar Pasien" />
+            <span>+ Daftarkan Pasien (Queue)</span>
+          </button>
 
           <hr class="sep" />
 
-          <button class="btn" onclick="uiAutoAssign()">Auto-Assign Pasien Terdepan (HEAD)</button>
-          <div class="btn-row">
+          <button class="btn" onclick="uiAutoAssign()">⚡ Auto-Assign Pasien Terdepan (HEAD)</button>
+          <div class="btn-row" style="margin-top:8px;">
             <div class="form-group">
               <label>ID Room</label>
               <input type="number" id="actRoom" value="1" />
@@ -512,13 +1045,21 @@
             <label>ID Room Tujuan (khusus Pindah Room)</label>
             <input type="number" id="actTuj" placeholder="Misal: 2" />
           </div>
-          <div class="btn-row">
-            <button class="btn" onclick="uiManualAssign()">Panggil ke Room</button>
-            <button class="btn" onclick="uiSelesai()">Selesai Treatment</button>
-          </div>
-          <div class="btn-row">
-            <button class="btn secondary" onclick="uiPindahRoom()">Pindah Antar Room</button>
-            <button class="btn danger" onclick="uiBatalAntrean()">Batal Antrean</button>
+
+          <div class="sprite-btn-grid">
+            <button class="sprite-btn" onclick="uiManualAssign()" title="Panggil ke Room">
+              <img src="assets/ui/tombol_panggil.png" alt="Panggil" />
+              <span>Panggil ke ID Room</span>
+            </button>
+            <button class="sprite-btn" onclick="uiSelesai()" title="Selesai Treatment">
+              <img src="assets/ui/tombol_selesai.png" alt="Selesai" />
+              <span>Selesai Treatment</span>
+            </button>
+            <button class="sprite-btn" onclick="uiPindahRoom()" title="Pindah Antar Room">
+              <img src="assets/ui/tombol_pindah.png" alt="Pindah" />
+              <span>Pindah Antar Room</span>
+            </button>
+            <button class="btn danger" style="align-self:center; height:40px;" onclick="uiBatalAntrean()">Batal Antrean</button>
           </div>
         </div>
 
@@ -557,7 +1098,7 @@
             <label>Cari Pasien (ID atau Nama)</label>
             <input type="text" id="qSearch" placeholder="Misal: 103 atau Budi" />
           </div>
-          <button class="btn" onclick="uiCariPasien()">Cari di Queue &amp; Room</button>
+          <button class="btn" onclick="playSound('klik'); uiCariPasien()">Cari di Queue &amp; Room</button>
           <div id="searchResult" style="margin-top:10px; font-size:0.82rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"></div>
           <hr class="sep" />
           <div id="statsBox" style="font-size:0.82rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"></div>
@@ -573,11 +1114,11 @@
     <details class="guide-box">
       <summary>Cara Menggunakan Simulasi (Panduan Singkat)</summary>
       <ol>
-        <li>Isi <strong>ID Pasien</strong>, <strong>Nama Pasien</strong>, <strong>Penyakit</strong>, dan <strong>Urgensi</strong> (Biasa atau Darurat), lalu klik <em>+ Daftarkan Pasien (Queue)</em>. Pasien berstatus <em>Darurat</em> otomatis disisipkan di depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
+        <li>Isi <strong>ID Pasien</strong>, <strong>Nama Pasien</strong>, <strong>Penyakit</strong>, dan <strong>Urgensi</strong> (Biasa atau Darurat), lalu klik tombol <em>Daftar</em>. Pasien berstatus <em>Darurat</em> otomatis menyalip ke depan pasien <em>Biasa</em> dengan tetap menjaga urutan FIFO sesama darurat.</li>
         <li><strong>Pemanggilan otomatis:</strong> klik <em>Auto-Assign Pasien Terdepan (HEAD)</em> agar sistem otomatis mencari room dengan penyakit yang cocok dan kapasitas yang masih tersedia untuk pasien terdepan.</li>
-        <li><strong>Pemanggilan ke room tertentu:</strong> klik <em>Panggil</em> pada kartu room yang sesuai, atau isi <em>ID Room</em> lalu klik <em>Panggil ke Room</em>.</li>
-        <li>Klik tombol <em>Selesai</em> pada pasien di dalam room (atau klik kartu pasien lalu klik <em>Selesai Treatment</em>) untuk mengeluarkan pasien dan membebaskan kapasitas room.</li>
-        <li>Gunakan <em>Pindah Antar Room</em> (mengisi <em>ID Room Tujuan</em>), tab <em>Kelola Room</em> untuk menambah/menghapus room, serta tab <em>Cari &amp; Stats</em> untuk pencarian dan ringkasan utilisasi.</li>
+        <li><strong>Pemanggilan ke room tertentu:</strong> klik <em>Panggil</em> pada kartu/pintu room yang sesuai, atau isi <em>ID Room</em> lalu klik tombol <em>Panggil</em>.</li>
+        <li>Klik tombol <em>Selesai</em> pada pasien di dalam room (atau klik kartu pasien lalu klik tombol <em>Selesai</em> di panel kontrol) untuk memunculkan tanda centang, mengeluarkan pasien, dan membebaskan kapasitas room.</li>
+        <li>Gunakan <em>Pindah</em> (mengisi <em>ID Room Tujuan</em>), tab <em>Kelola Room</em> untuk menambah/menghapus room, serta tab <em>Cari &amp; Stats</em> untuk pencarian dan ringkasan utilisasi.</li>
       </ol>
     </details>
 
@@ -597,6 +1138,271 @@
     let selectedRoomId = 1;
     let logs = [];
 
+    // Audio & BGM state
+    let sfxEnabled = true;
+    let bgmEnabled = false;
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    const sfxFiles = {
+      klik: "assets/suara/klik.wav",
+      panggil: "assets/suara/panggil.wav",
+      selesai: "assets/suara/selesai.wav",
+      darurat: "assets/suara/darurat.wav"
+    };
+    const audioPool = {};
+    Object.entries(sfxFiles).forEach(([key, src]) => {
+      try {
+        const a = new Audio(src);
+        a.preload = "auto";
+        a.volume = 0.55;
+        audioPool[key] = a;
+      } catch (_) {}
+    });
+
+    function playSound(name) {
+      if (!sfxEnabled || !audioPool[name]) return;
+      try {
+        const sound = audioPool[name].cloneNode();
+        sound.volume = 0.55;
+        sound.play().catch(() => {});
+      } catch (_) {}
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById("btnToggleSfx");
+      btn.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      btn.classList.toggle("muted", !sfxEnabled);
+      if (sfxEnabled) playSound("klik");
+    }
+
+    function playBgmNote(freq, dur) {
+      if (!bgmEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.03, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function startBgm() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        if (bgmTimer) clearInterval(bgmTimer);
+        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 659.25];
+        bgmTimer = setInterval(() => {
+          if (!bgmEnabled) return;
+          playBgmNote(notes[bgmStep % notes.length], 0.36);
+          bgmStep++;
+        }, 480);
+      } catch (_) {}
+    }
+
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      const btn = document.getElementById("btnToggleBgm");
+      btn.textContent = bgmEnabled ? "🎵 Musik: ON" : "🎵 Musik: OFF";
+      btn.classList.toggle("muted", !bgmEnabled);
+      playSound("klik");
+      if (bgmEnabled) {
+        startBgm();
+      } else if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function startGame() {
+      playSound("klik");
+      document.getElementById("titleScreen").classList.add("hidden-screen");
+    }
+
+    function openTitleScreen() {
+      playSound("klik");
+      document.getElementById("titleScreen").classList.remove("hidden-screen");
+    }
+
+    // Pemetaan sprite pasien & ikon penyakit
+    function getPatientSprite(idPasien) {
+      const idx = (Math.abs(idPasien) % 4) + 1;
+      return `assets/karakter/pasien_${idx}.png`;
+    }
+
+    function getDiseaseIcon(penyakit) {
+      const p = (penyakit || "").toLowerCase();
+      if (p.includes("jantung")) return "assets/ikon/jantung.png";
+      if (p.includes("light") || p.includes("balon") || p.includes("kepala")) return "assets/ikon/kepala_balon.png";
+      if (p.includes("jest") || p.includes("bersin") || p.includes("pelangi")) return "assets/ikon/bersin_pelangi.png";
+      if (p.includes("mock") || p.includes("demam") || p.includes("panggung")) return "assets/ikon/demam_panggung.png";
+      return "assets/ikon/umum.png";
+    }
+
+    function getDoorSprite(room) {
+      if (room.children.length >= room.kapasitas) return "assets/room/pintu_penuh.png";
+      if (room.children.length > 0) return "assets/room/pintu_terisi.png";
+      return "assets/room/pintu_kosong.png";
+    }
+
+    // State animasi 2D
+    const transientActors = new Map(); // pid -> { patient, leftPct, topPct, mode, entering, shrinking, showDone }
+    const enteringPids = new Set();
+    const roomDonePop = {}; // idRoom -> timeoutId
+
+    function setStageToast(text, urgent = false) {
+      const el = document.getElementById("stageToast");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle("urgent", urgent);
+    }
+
+    function triggerRoomDonePop(idRoom) {
+      if (roomDonePop[idRoom]) clearTimeout(roomDonePop[idRoom]);
+      roomDonePop[idRoom] = setTimeout(() => {
+        delete roomDonePop[idRoom];
+        renderStageRooms();
+      }, 1350);
+    }
+
+    function getQueueSlotPosition(idx, total) {
+      const stage = document.getElementById("gameStage");
+      const lobby = document.getElementById("stageLobby");
+      if (!stage || !lobby || stage.offsetHeight === 0) {
+        return { leftPct: 20 + idx * 9, topPct: 92 };
+      }
+      const lobbyTop = lobby.offsetTop;
+      const lobbyH = lobby.offsetHeight;
+      const row = Math.floor(idx / 8);
+      const col = idx % 8;
+      const colsInRow = Math.min(8, Math.max(1, total - row * 8));
+      const spacing = colsInRow > 6 ? 9.5 : 10.5;
+      const leftPct = 14 + col * spacing;
+      const footY = lobbyTop + lobbyH * (row === 0 ? 0.90 : 0.98);
+      const topPct = (footY / stage.offsetHeight) * 100;
+      return { leftPct, topPct };
+    }
+
+    function getRoomDoorCenterPct(idRoom) {
+      const stage = document.getElementById("gameStage");
+      const doorEl = document.querySelector(`[data-stage-room="${idRoom}"] .door-wrap`);
+      if (!stage || !doorEl || stage.offsetWidth === 0 || stage.offsetHeight === 0) {
+        return { leftPct: 50, topPct: 35 };
+      }
+      const sRect = stage.getBoundingClientRect();
+      const dRect = doorEl.getBoundingClientRect();
+      const leftPct = ((dRect.left + dRect.width / 2 - sRect.left) / sRect.width) * 100;
+      const topPct = ((dRect.bottom - 6 - sRect.top) / sRect.height) * 100;
+      return { leftPct, topPct };
+    }
+
+    function getLobbyFloorPct(leftPct) {
+      const stage = document.getElementById("gameStage");
+      const lobby = document.getElementById("stageLobby");
+      if (!stage || !lobby || stage.offsetHeight === 0) return { leftPct, topPct: 90 };
+      const footY = lobby.offsetTop + lobby.offsetHeight * 0.90;
+      return { leftPct, topPct: (footY / stage.offsetHeight) * 100 };
+    }
+
+    function animatePatientEnter(P) {
+      enteringPids.add(P.idPasien);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          enteringPids.delete(P.idPasien);
+          renderActors();
+        });
+      });
+    }
+
+    function animatePatientToRoom(P, idRoom) {
+      const idxBefore = Math.max(0, queue.findIndex(q => q.idPasien === P.idPasien));
+      const startPos = getQueueSlotPosition(idxBefore, queue.length);
+      const targetPos = getRoomDoorCenterPct(idRoom);
+
+      transientActors.set(P.idPasien, {
+        patient: { ...P },
+        leftPct: startPos.leftPct,
+        topPct: startPos.topPct,
+        mode: "walking",
+        shrinking: false,
+        showDone: false
+      });
+      renderActors();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const item = transientActors.get(P.idPasien);
+          if (!item) return;
+          item.leftPct = targetPos.leftPct;
+          item.topPct = targetPos.topPct;
+          renderActors();
+        });
+      });
+
+      setTimeout(() => {
+        const item = transientActors.get(P.idPasien);
+        if (!item) return;
+        item.shrinking = true;
+        renderActors();
+      }, 650);
+
+      setTimeout(() => {
+        transientActors.delete(P.idPasien);
+        renderActors();
+      }, 980);
+    }
+
+    function animatePatientExit(P, idRoom) {
+      const doorPos = getRoomDoorCenterPct(idRoom);
+      const lobbyStep = getLobbyFloorPct(doorPos.leftPct);
+
+      transientActors.set(P.idPasien, {
+        patient: { ...P },
+        leftPct: doorPos.leftPct,
+        topPct: doorPos.topPct,
+        mode: "walking",
+        shrinking: false,
+        showDone: true
+      });
+      renderActors();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const item = transientActors.get(P.idPasien);
+          if (!item) return;
+          item.topPct = lobbyStep.topPct;
+          renderActors();
+        });
+      });
+
+      setTimeout(() => {
+        const item = transientActors.get(P.idPasien);
+        if (!item) return;
+        item.leftPct = 104;
+        item.shrinking = true;
+        renderActors();
+      }, 520);
+
+      setTimeout(() => {
+        transientActors.delete(P.idPasien);
+        renderActors();
+      }, 1220);
+    }
+
     function addLog(msg, ok = true, trace = '') {
       const time = new Date().toLocaleTimeString('id-ID', { hour12: false });
       logs.unshift({ time, msg, ok, trace });
@@ -604,6 +1410,8 @@
     }
 
     function resetDemo() {
+      transientActors.clear();
+      enteringPids.clear();
       queue = [];
       rooms = [
         { idRoom: 1, namaRoom: "Cardiology", jenisPenyakit: "Jantung", kapasitas: 1, children: [] },
@@ -619,6 +1427,7 @@
       daftarInternal({ idPasien: 102, namaPasien: "Sari", penyakit: "Light-headedness", urgensi: 1, status: "menunggu" }, true);
       daftarInternal({ idPasien: 103, namaPasien: "Andi", penyakit: "Jantung", urgensi: 2, status: "menunggu" }, true);
       addLog("Simulasi direset dengan data awal sistem.", true, "initHospital()");
+      setStageToast("Simulasi siap! Antrean awal: Andi (Darurat), Budi, Sari.");
       render();
     }
 
@@ -630,14 +1439,17 @@
     function daftarInternal(P, silent = false) {
       if (P.idPasien <= 0 || !P.namaPasien.trim() || !P.penyakit.trim()) {
         addLog("Data pasien tidak valid.", false);
+        setStageToast("Data pasien tidak valid.", true);
         return false;
       }
       if (patientExists(P.idPasien)) {
         addLog(`ID Pasien [${P.idPasien}] sudah ada di sistem.`, false);
+        setStageToast(`ID Pasien [${P.idPasien}] sudah dipakai.`, true);
         return false;
       }
       if (queue.length >= MAX_QUEUE) {
         addLog(`Antrean penuh (${queue.length}/${MAX_QUEUE}).`, false, "isFull(Q) == true");
+        setStageToast(`Antrean penuh (${queue.length}/${MAX_QUEUE})!`, true);
         return false;
       }
 
@@ -649,12 +1461,18 @@
         queue.splice(insertIdx, 0, P);
         stats.totalDarurat++;
         if (!silent) {
+          playSound("darurat");
           addLog(`Pasien DARURAT [${P.idPasien}] ${P.namaPasien} masuk posisi #${insertIdx + 1}.`, true, "sisipPrioritas(Q, P)");
+          setStageToast(`🚨 DARURAT! [${P.idPasien}] ${P.namaPasien} menyalip ke posisi #${insertIdx + 1}!`, true);
+          animatePatientEnter(P);
         }
       } else {
         queue.push(P);
         if (!silent) {
+          playSound("klik");
           addLog(`Pasien biasa [${P.idPasien}] ${P.namaPasien} masuk belakang antrean.`, true, "enqueue(Q, P)");
+          setStageToast(`[${P.idPasien}] ${P.namaPasien} berjalan masuk ke antrean.`);
+          animatePatientEnter(P);
         }
       }
       stats.totalTerdaftar++;
@@ -664,27 +1482,34 @@
     function assignToRoom(idRoom) {
       if (queue.length === 0) {
         addLog("Antrean kosong.", false, "isEmpty(Q) == true");
+        setStageToast("Antrean kosong, belum ada pasien untuk dipanggil.");
         return;
       }
       const room = rooms.find(r => r.idRoom === idRoom);
       if (!room) {
         addLog(`Room ${idRoom} tidak ditemukan.`, false, "cariRoom(L, idRoom) == nullptr");
+        setStageToast(`Room ${idRoom} tidak ditemukan.`, true);
         return;
       }
       const front = queue[0];
       if (room.jenisPenyakit.toLowerCase() !== front.penyakit.toLowerCase()) {
         addLog(`Penyakit ${front.namaPasien} (${front.penyakit}) tidak cocok dengan ${room.namaRoom} (${room.jenisPenyakit}).`, false);
+        setStageToast(`${front.namaPasien} (${front.penyakit}) bukan untuk ${room.namaRoom}.`, true);
         return;
       }
       if (room.children.length >= room.kapasitas) {
         addLog(`${room.namaRoom} penuh (${room.children.length}/${room.kapasitas}), pasien tetap di antrean.`, false, "cekKapasitas(R) == false");
+        setStageToast(`${room.namaRoom} sudah penuh!`, true);
         return;
       }
 
+      animatePatientToRoom(front, idRoom);
       const p = queue.shift();
       p.status = "ditangani";
       room.children.push(p);
+      playSound("panggil");
       addLog(`${p.namaPasien} dipanggil dari HEAD antrean ke ${room.namaRoom}.`, true, "dequeue(Q, P) -> insertPasien(R, P)");
+      setStageToast(`🩺 [${p.idPasien}] ${p.namaPasien} berjalan menuju ${room.namaRoom}.`);
     }
 
     function uiDaftarPasien() {
@@ -702,6 +1527,7 @@
     function uiAutoAssign() {
       if (queue.length === 0) {
         addLog("Antrean kosong.", false, "isEmpty(Q) == true");
+        setStageToast("Antrean kosong.");
         render();
         return;
       }
@@ -709,6 +1535,7 @@
       const room = rooms.find(r => r.jenisPenyakit.toLowerCase() === front.penyakit.toLowerCase() && r.children.length < r.kapasitas);
       if (!room) {
         addLog(`Tidak ada room tersedia untuk penyakit ${front.penyakit}.`, false, "cariRoomSesuai(L, P.penyakit) == nullptr");
+        setStageToast(`Tidak ada room kosong untuk penyakit ${front.penyakit}.`, true);
       } else {
         assignToRoom(room.idRoom);
       }
@@ -728,7 +1555,11 @@
       if (idx === -1) { addLog(`Pasien ${idPasien} tidak ada di ${room.namaRoom}.`, false); render(); return; }
       const [done] = room.children.splice(idx, 1);
       stats.totalSelesai++;
+      playSound("selesai");
+      triggerRoomDonePop(idRoom);
+      animatePatientExit(done, idRoom);
       addLog(`Treatment ${done.namaPasien} selesai di ${room.namaRoom}.`, true, "deletePasien(R, idPasien)");
+      setStageToast(`✅ Treatment [${done.idPasien}] ${done.namaPasien} selesai!`);
       render();
     }
 
@@ -757,7 +1588,9 @@
       }
       asal.children.splice(idx, 1);
       tuj.children.push(p);
+      playSound("panggil");
       addLog(`${p.namaPasien} dipindahkan dari ${asal.namaRoom} ke ${tuj.namaRoom}.`, true, "pindahPasien(L, idPasien, asal, tujuan) [pointer relink]");
+      setStageToast(`🔄 ${p.namaPasien} pindah dari ${asal.namaRoom} ke ${tuj.namaRoom}.`);
       render();
     }
 
@@ -766,7 +1599,9 @@
       if (idx === -1) { addLog(`Pasien ${idPid} tidak ditemukan di antrean.`, false); render(); return; }
       const [removed] = queue.splice(idx, 1);
       stats.totalBatal++;
+      playSound("klik");
       addLog(`Pasien ${removed.namaPasien} membatalkan antrean.`, true, "hapusPasienAntrean(Q, idPasien)");
+      setStageToast(`[${removed.idPasien}] ${removed.namaPasien} membatalkan antrean.`);
       render();
     }
 
@@ -787,7 +1622,9 @@
       }
       rooms.push({ idRoom, namaRoom, jenisPenyakit, kapasitas, children: [] });
       document.getElementById("rId").value = idRoom + 1;
+      playSound("klik");
       addLog(`Room ${namaRoom} ditambahkan sebagai parent baru.`, true, "tambahRoom(L, R)");
+      setStageToast(`🏥 Room baru [${idRoom}] ${namaRoom} ditambahkan.`);
       render();
     }
 
@@ -801,7 +1638,9 @@
         return;
       }
       const [del] = rooms.splice(idx, 1);
+      playSound("klik");
       addLog(`Room ${del.namaRoom} dihapus.`, true, "hapusRoom(L, idRoom)");
+      setStageToast(`Room ${del.namaRoom} dihapus.`);
       render();
     }
 
@@ -825,6 +1664,7 @@
     }
 
     function selectPatient(pid, rid) {
+      playSound("klik");
       document.getElementById("actPid").value = pid;
       if (rid !== -1) {
         selectedRoomId = rid;
@@ -834,6 +1674,7 @@
     }
 
     function selectRoom(rid) {
+      playSound("klik");
       selectedRoomId = rid;
       document.getElementById("actRoom").value = rid;
       document.getElementById("rDelId").value = rid;
@@ -845,6 +1686,156 @@
         document.getElementById(`tab${i}`).classList.toggle("hidden", i !== idx);
         document.getElementById(`tabBtn${i}`).classList.toggle("active", i === idx);
       });
+    }
+
+    function renderStageRooms() {
+      const row = document.getElementById("stageRoomsRow");
+      if (!row) return;
+      row.innerHTML = rooms.map(r => {
+        const isFull = r.children.length >= r.kapasitas;
+        const hasPatient = r.children.length > 0;
+        const showCheck = Boolean(roomDonePop[r.idRoom]);
+        return `
+          <div class="stage-room ${selectedRoomId === r.idRoom ? 'selected' : ''}" data-stage-room="${r.idRoom}" onclick="selectRoom(${r.idRoom})">
+            <div class="stage-room-top">
+              <img src="${getDiseaseIcon(r.jenisPenyakit)}" alt="${r.jenisPenyakit}" class="stage-disease-icon" />
+              <div>
+                <div class="stage-room-name">[${r.idRoom}] ${r.namaRoom}</div>
+                <div class="stage-room-sub">${r.jenisPenyakit}</div>
+              </div>
+            </div>
+            <div class="door-wrap">
+              ${showCheck ? '<img src="assets/ui/centang_selesai.png" alt="Selesai" class="done-pop" />' : ''}
+              <img src="${getDoorSprite(r)}" alt="Pintu ${r.namaRoom}" class="door-sprite" />
+              ${hasPatient ? '<img src="assets/karakter/dokter.png" alt="Dokter" class="doctor-sprite" />' : ''}
+            </div>
+            <div class="stage-room-cap ${isFull ? 'full' : ''}">${r.children.length}/${r.kapasitas} ${isFull ? '(PENUH)' : hasPatient ? '(TERISI)' : '(KOSONG)'}</div>
+            <div class="stage-room-actions">
+              <button class="btn-sm secondary" onclick="event.stopPropagation(); assignToRoom(${r.idRoom}); render();">Panggil</button>
+              ${r.children.map(c => `
+                <div class="stage-room-patient ${c.urgensi === 2 ? 'urgent' : ''}" onclick="event.stopPropagation(); selectPatient(${c.idPasien}, ${r.idRoom})">
+                  <span><strong>[${c.idPasien}]</strong> ${c.namaPasien}</span>
+                  <button class="btn-sm" onclick="event.stopPropagation(); selesaikanDirect(${r.idRoom}, ${c.idPasien})">Selesai</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function createActorElement(pid) {
+      const el = document.createElement("div");
+      el.className = "actor-patient";
+      el.dataset.pid = String(pid);
+      el.innerHTML = `
+        <div class="actor-sprite-wrap">
+          <img class="actor-emergency-badge hidden" src="assets/ui/tanda_darurat.png" alt="Darurat" />
+          <img class="actor-done-badge hidden" src="assets/ui/centang_selesai.png" alt="Selesai" />
+          <img class="actor-sprite" src="${getPatientSprite(pid)}" alt="Pasien ${pid}" />
+        </div>
+        <div class="actor-tag">
+          <img class="actor-tag-icon" src="assets/ikon/umum.png" alt="" />
+          <span class="actor-tag-text"></span>
+        </div>
+      `;
+      return el;
+    }
+
+    function renderActors() {
+      const layer = document.getElementById("stageActorLayer");
+      if (!layer) return;
+
+      const wanted = new Map();
+      queue.forEach((p, idx) => {
+        const isEntering = enteringPids.has(p.idPasien);
+        const pos = isEntering
+          ? getLobbyFloorPct(95)
+          : getQueueSlotPosition(idx, queue.length);
+        wanted.set(p.idPasien, {
+          patient: p,
+          leftPct: pos.leftPct,
+          topPct: pos.topPct,
+          mode: isEntering ? "walking" : "idle",
+          isHead: idx === 0,
+          entering: isEntering,
+          shrinking: false,
+          showDone: false,
+          delay: (idx * 0.22) % 1.4
+        });
+      });
+
+      transientActors.forEach((t, pid) => {
+        wanted.set(pid, {
+          patient: t.patient,
+          leftPct: t.leftPct,
+          topPct: t.topPct,
+          mode: t.mode,
+          isHead: false,
+          entering: false,
+          shrinking: t.shrinking,
+          showDone: t.showDone,
+          delay: 0
+        });
+      });
+
+      // Remove actors no longer active
+      Array.from(layer.children).forEach(node => {
+        const pid = Number(node.dataset.pid);
+        if (!wanted.has(pid)) node.remove();
+      });
+
+      wanted.forEach((info, pid) => {
+        let el = layer.querySelector(`[data-pid="${pid}"]`);
+        if (!el) {
+          el = createActorElement(pid);
+          const startPos = getLobbyFloorPct(95);
+          el.style.left = `${startPos.leftPct}%`;
+          el.style.top = `${startPos.topPct}%`;
+          layer.appendChild(el);
+          // Force reflow so transition animates smoothly from entry
+          void el.offsetWidth;
+        }
+
+        el.onclick = () => selectPatient(pid, -1);
+        el.classList.toggle("idle", info.mode === "idle");
+        el.classList.toggle("walking", info.mode === "walking");
+        el.classList.toggle("shrinking", Boolean(info.shrinking));
+        el.style.left = `${info.leftPct}%`;
+        el.style.top = `${info.topPct}%`;
+        el.style.zIndex = info.mode === "walking" ? "35" : String(20 + (info.patient.urgensi === 2 ? 5 : 0));
+
+        const wrap = el.querySelector(".actor-sprite-wrap");
+        wrap.style.animationDelay = `${info.delay}s`;
+
+        const emBadge = el.querySelector(".actor-emergency-badge");
+        emBadge.classList.toggle("hidden", !(info.patient.urgensi === 2 && !info.showDone));
+
+        const doneBadge = el.querySelector(".actor-done-badge");
+        doneBadge.classList.toggle("hidden", !info.showDone);
+
+        const tag = el.querySelector(".actor-tag");
+        tag.className = "actor-tag" + (info.patient.urgensi === 2 ? " urgent" : info.isHead ? " head" : "");
+        el.querySelector(".actor-tag-icon").src = getDiseaseIcon(info.patient.penyakit);
+        el.querySelector(".actor-tag-text").textContent = `[${info.patient.idPasien}] ${info.patient.namaPasien}`;
+      });
+    }
+
+    function renderBoard() {
+      const boardNum = document.getElementById("boardNumber");
+      const boardName = document.getElementById("boardName");
+      const board = document.getElementById("boardOverlay");
+      if (!boardNum || !boardName || !board) return;
+      if (queue.length === 0) {
+        boardNum.textContent = "- -";
+        boardName.textContent = "ANTREAN KOSONG";
+        board.classList.remove("urgent");
+      } else {
+        const head = queue[0];
+        boardNum.textContent = `#${head.idPasien}`;
+        boardName.textContent = head.namaPasien.toUpperCase();
+        board.classList.toggle("urgent", head.urgensi === 2);
+      }
     }
 
     function render() {
@@ -877,7 +1868,13 @@
               <button class="btn-sm danger" onclick="event.stopPropagation(); batalDirect(${p.idPasien})">Batal</button>
             </div>
             <strong>[${p.idPasien}] ${p.namaPasien}</strong>
-            <div class="q-meta"><span>Penyakit: ${p.penyakit}</span><span>#${idx + 1}</span></div>
+            <div class="q-meta">
+              <span style="display:inline-flex;align-items:center;gap:4px;">
+                <img src="${getDiseaseIcon(p.penyakit)}" alt="" style="width:14px;height:14px;object-fit:contain;" />
+                ${p.penyakit}
+              </span>
+              <span>#${idx + 1}</span>
+            </div>
           </div>
           ${idx < queue.length - 1 ? '<div class="q-arrow">↓ next</div>' : '<div class="q-arrow">↓ NULL (tail)</div>'}
         `).join("");
@@ -895,7 +1892,10 @@
             </div>
             <div class="room-body">
               <div class="room-spec">
-                <span>Spesialis: <strong>${r.jenisPenyakit}</strong></span>
+                <span style="display:inline-flex;align-items:center;gap:5px;">
+                  <img src="${getDiseaseIcon(r.jenisPenyakit)}" alt="" style="width:18px;height:18px;object-fit:contain;" />
+                  Spesialis: <strong>${r.jenisPenyakit}</strong>
+                </span>
                 <button class="btn-sm secondary" onclick="assignToRoom(${r.idRoom}); render();">Panggil</button>
               </div>
               <div class="progress-wrap" style="margin-bottom:6px; height:8px;">
@@ -935,8 +1935,13 @@
       document.getElementById("logContainer").innerHTML = logs.map(l =>
         `<div class="log-entry ${l.ok ? 'ok' : 'err'}">[${l.time}] ${l.ok ? '[OK]' : '[!]'} ${l.msg}${l.trace ? `  // ${l.trace}` : ''}</div>`
       ).join("");
+
+      renderBoard();
+      renderStageRooms();
+      renderActors();
     }
 
+    window.addEventListener("resize", () => renderActors());
     resetDemo();
   </script>
 </body>
