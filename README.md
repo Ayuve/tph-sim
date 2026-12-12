@@ -9,7 +9,9 @@ Aplikasi simulasi antrean pasien dan penanganan ruang perawatan rumah sakit yang
 Dilengkapi dengan **implementasi C++ (Desktop GUI & Console)** serta **Web Interactive Flow Visualizer** sebagai media bantu pemahaman alur tim:
 1. **Desktop GUI (Win32 Native C++)** — Jendela aplikasi visual dengan kartu antrean pasien, denah visual *Treatment Rooms*, interaksi klik kartu, dan panel kontrol (`tph_sim_gui.exe`).
 2. **Terminal Dashboard UI (Console)** — Tampilan menu & dashboard berbasis teks (`tph_sim.exe`).
-3. **Web Flow Visualizer (`web/index.html`)** — Simulasi alur interaktif di browser (siap deploy ke Vercel untuk tim).
+3. **Web Flow Visualizer (`web/index.html`)** — Simulasi alur interaktif di browser: **[tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)**
+
+> 🌐 **Live Web Visualizer:** [https://tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)
 
 ---
 
