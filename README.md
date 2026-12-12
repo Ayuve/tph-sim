@@ -2,16 +2,27 @@
 
 Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom (2026).
 
-**RS Antre Sehat** adalah aplikasi simulasi layanan antrean reception dan penanganan pasien di ruang poliklinik rumah sakit. Sistem ini menggabungkan dua struktur data dinamis utama:
-1. **Patient Queue** menggunakan **Linked List Queue** dengan sisip prioritas (pasien darurat didahulukan, urutan FIFO antar tingkat urgensi tetap terjaga) serta batas kapasitas maksimal antrean (`15`).
-2. **Room Treatment** menggunakan **Multi Linked List (1-to-Many)** di mana setiap ruang poli (`ElmRoom`) berperan sebagai *parent* dan daftar pasien yang sedang ditangani (`ElmPasien`) berperan sebagai *child*.
-
-Dilengkapi dengan **implementasi C++ (Desktop GUI & Console)** serta **Web Interactive Visualizer** (`web/index.html`) yang memiliki alur logika setara:
-1. **Desktop GUI (Win32 Native C++)** — Jendela aplikasi visual dengan kartu antrean pasien, denah *Treatment Rooms*, interaksi klik kartu, dan panel kontrol (`tph_sim_gui.exe`).
-2. **Terminal Dashboard UI (Console)** — Tampilan menu & dashboard berbasis teks (`tph_sim.exe`).
-3. **Web Interactive Visualizer (`web/index.html`)** — Simulasi visual interaktif di browser dengan *bubble chat* resepsionis, modal pop-up pengisian data, animasi 2D, efek suara, dan *Mode Struktur Data*.
-
 > 🌐 **Live Web Visualizer:** [https://tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)
+
+---
+
+## Tampilan UI Web Interaktif
+
+### 1. Halaman Utama & Arena Full-Visual
+| Halaman Utama (`titleScreen`) | Arena Simulasi Interaktif & *Bubble Chat* Resepsionis |
+| :---: | :---: |
+| ![Halaman Utama RS Antre Sehat](docs/screenshots/web_landing.png) | ![Arena Simulasi RS Antre Sehat](docs/screenshots/web_arena.png) |
+
+### 2. Modal Pendaftaran Pasien & Tampilan Responsif Mobile
+| Modal Pop-up Pendaftaran Pasien | Tampilan Mobile (`390x844`) |
+| :---: | :---: |
+| ![Modal Daftar Pasien](docs/screenshots/web_modal_daftar.png) | ![Tampilan Mobile RS Antre Sehat](docs/screenshots/web_mobile.png) |
+
+### Ringkasan Platform & Fitur Antarmuka
+**RS Antre Sehat** menyimulasikan alur antrean reception dan penanganan ruang poliklinik rumah sakit melalui dua struktur data utama (**Linked List Queue dengan Sisip Prioritas** & **Multi Linked List 1-to-Many**) dalam 3 antarmuka yang setara:
+1. **Web Interactive Visualizer (`web/index.html`)** — Simulasi visual interaktif di browser (`tph-sim-telkom.vercel.app`) dengan *bubble chat* resepsionis, modal pop-up pengisian data, animasi 2D, efek suara, dan *Mode Struktur Data*.
+2. **Desktop GUI (Win32 Native C++)** — Jendela aplikasi visual dengan kartu antrean pasien, denah *Treatment Rooms*, interaksi klik kartu, dan panel kontrol (`tph_sim_gui.exe`).
+3. **Terminal Dashboard UI (Console)** — Tampilan menu & dashboard berbasis teks (`tph_sim.exe`).
 
 ---
 
@@ -90,20 +101,6 @@ Alur layanan rumah sakit direkonstruksi ke dalam model pointer dan node yang did
 
    - Pasien awal di antrean: **`[103] Andi`** (*Jantung*, *Darurat* — otomatis di posisi `HEAD`), **`[101] Budi`** (*Umum*, *Biasa*), dan **`[102] Sari`** (*Migrain*, *Biasa*).
    - Saat **`Mode Struktur Data`** dinyalakan di versi web (ikon `⚙`), visualisasi node `Queue`, hubungan `Parent -> Child` *Multi Linked List*, dan *trace log* operasi yang ekuivalen dengan fungsi C++ tampil secara *real-time*.
-
----
-
-## Tampilan UI Web Interaktif
-
-### 1. Halaman Utama & Arena Full-Visual
-| Halaman Utama (`titleScreen`) | Arena Simulasi Interaktif & *Bubble Chat* Resepsionis |
-| :---: | :---: |
-| ![Halaman Utama RS Antre Sehat](docs/screenshots/web_landing.png) | ![Arena Simulasi RS Antre Sehat](docs/screenshots/web_arena.png) |
-
-### 2. Modal Pendaftaran Pasien & Tampilan Responsif Mobile
-| Modal Pop-up Pendaftaran Pasien | Tampilan Mobile (`390x844`) |
-| :---: | :---: |
-| ![Modal Daftar Pasien](docs/screenshots/web_modal_daftar.png) | ![Tampilan Mobile RS Antre Sehat](docs/screenshots/web_mobile.png) |
 
 ---
 
