@@ -230,7 +230,7 @@ void renderMenu() {
 void handleMenuDaftarkanPasien(Queue& Q, const ListRoom& L, HospitalStats& stats,
                                std::string& msg, bool& ok) {
     std::cout << "\n--- Daftarkan Pasien Baru ---\n";
-    std::cout << cDim() << "Contoh penyakit tersedia di room: Umum, Jantung, Kepala Balon, Bersin Pelangi, Demam Panggung\n" << cReset();
+    std::cout << cDim() << "Contoh penyakit tersedia di room: Umum, Jantung, Migrain, Alergi, Stres\n" << cReset();
     Pasien P;
     P.idPasien = readInt("ID Pasien (angka unik): ");
     P.namaPasien = readLine("Nama Pasien           : ");

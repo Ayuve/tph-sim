@@ -23,12 +23,12 @@ void initHospital(Queue& Q, ListRoom& L, HospitalStats& stats, bool withSeedData
         return;
     }
 
-    // Seed 5 Room & Penyakit Berbahasa Indonesia (HKI-Friendly)
+    // Seed 5 Room & Penyakit Berbahasa Indonesia
     Room r1 = {1, "Poli Jantung", "Jantung", 1, 0};
     Room r2 = {2, "Poli Umum", "Umum", 2, 0};
-    Room r3 = {3, "Klinik Kepala Balon", "Kepala Balon", 1, 0};
-    Room r4 = {4, "Klinik Bersin Pelangi", "Bersin Pelangi", 2, 0};
-    Room r5 = {5, "Klinik Demam Panggung", "Demam Panggung", 2, 0};
+    Room r3 = {3, "Poli Saraf", "Migrain", 1, 0};
+    Room r4 = {4, "Poli THT", "Alergi", 2, 0};
+    Room r5 = {5, "Poli Jiwa", "Stres", 2, 0};
 
     tambahRoom(L, r1);
     tambahRoom(L, r2);
@@ -39,7 +39,7 @@ void initHospital(Queue& Q, ListRoom& L, HospitalStats& stats, bool withSeedData
     // Seed beberapa pasien awal agar tampilan dashboard langsung hidup saat pertama dijalankan
     std::string msg;
     daftarkanPasien(Q, L, {101, "Budi", "Umum", 1, "menunggu"}, stats, msg);
-    daftarkanPasien(Q, L, {102, "Sari", "Kepala Balon", 1, "menunggu"}, stats, msg);
+    daftarkanPasien(Q, L, {102, "Sari", "Migrain", 1, "menunggu"}, stats, msg);
     daftarkanPasien(Q, L, {103, "Andi", "Jantung", 2, "menunggu"}, stats, msg);
 }
 

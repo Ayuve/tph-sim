@@ -9,7 +9,7 @@ Aplikasi simulasi antrean pasien dan penanganan ruang perawatan rumah sakit:
 Dilengkapi dengan **implementasi C++ (Desktop GUI & Console)** serta **Game Simulasi Web Interaktif** (`web/index.html`):
 1. **Desktop GUI (Win32 Native C++)** — Jendela aplikasi visual dengan kartu antrean pasien, denah visual *Treatment Rooms*, interaksi klik kartu, dan panel kontrol (`tph_sim_gui.exe`).
 2. **Terminal Dashboard UI (Console)** — Tampilan menu & dashboard berbasis teks (`tph_sim.exe`).
-3. **Web Game Visualizer (`web/index.html`)** — Simulasi animasi 2D interaktif di browser: **[tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)**
+3. **Web Game Visualizer (`web/index.html`)** — Simulasi interaktif di browser: **[tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)**
 
 > 🌐 **Live Web Visualizer:** [https://tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)
 
@@ -70,7 +70,7 @@ g++ -std=c++11 -Wall -Wextra -Icore -Iui main.cpp core/queue.cpp core/mll.cpp co
 
 ## Panduan Penggunaan Menu
 
-Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Poli Jantung`, `Poli Umum`, `Klinik Kepala Balon`, `Klinik Bersin Pelangi`, `Klinik Demam Panggung`) dan 3 pasien awal di antrean reception.
+Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Poli Jantung`, `Poli Umum`, `Poli Saraf`, `Poli THT`, `Poli Jiwa`) dan 3 pasien awal di antrean reception.
 
 | Menu | Fitur | Struktur Data / Subprogram |
 | :--- | :--- | :--- |

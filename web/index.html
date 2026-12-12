@@ -1035,7 +1035,6 @@
       <div class="title-pills">
         <span class="title-pill">Priority Queue (FIFO + Darurat)</span>
         <span class="title-pill">Multi Linked List (5 Ruang Poli)</span>
-        <span class="title-pill">Animasi 2D &amp; Efek Suara</span>
       </div>
       <button id="btnStartGame" class="start-sprite-btn" onclick="startGame()" aria-label="Mulai Game Simulasi">
         <img src="assets/ui/tombol_mulai.png" alt="Mulai Simulasi" />
@@ -1120,9 +1119,9 @@
               <select id="inPdisease">
                 <option value="Umum">Umum</option>
                 <option value="Jantung">Jantung</option>
-                <option value="Kepala Balon">Kepala Balon</option>
-                <option value="Bersin Pelangi">Bersin Pelangi</option>
-                <option value="Demam Panggung">Demam Panggung</option>
+                <option value="Migrain">Migrain</option>
+                <option value="Alergi">Alergi</option>
+                <option value="Stres">Stres</option>
               </select>
             </div>
             <div class="mini-field">
@@ -1480,9 +1479,9 @@
     function getDiseaseIcon(penyakit) {
       const p = (penyakit || "").toLowerCase();
       if (p.includes("jantung")) return "assets/ikon/jantung.png";
-      if (p.includes("light") || p.includes("balon") || p.includes("kepala")) return "assets/ikon/kepala_balon.png";
-      if (p.includes("jest") || p.includes("bersin") || p.includes("pelangi")) return "assets/ikon/bersin_pelangi.png";
-      if (p.includes("mock") || p.includes("demam") || p.includes("panggung")) return "assets/ikon/demam_panggung.png";
+      if (p.includes("migrain") || p.includes("saraf") || p.includes("vertigo") || p.includes("balon") || p.includes("kepala")) return "assets/ikon/kepala_balon.png";
+      if (p.includes("alergi") || p.includes("flu") || p.includes("tht") || p.includes("bersin") || p.includes("pelangi")) return "assets/ikon/bersin_pelangi.png";
+      if (p.includes("stres") || p.includes("jiwa") || p.includes("cemas") || p.includes("demam") || p.includes("panggung")) return "assets/ikon/demam_panggung.png";
       return "assets/ikon/umum.png";
     }
 
@@ -1648,15 +1647,15 @@
       rooms = [
         { idRoom: 1, namaRoom: "Poli Jantung", jenisPenyakit: "Jantung", kapasitas: 1, children: [] },
         { idRoom: 2, namaRoom: "Poli Umum", jenisPenyakit: "Umum", kapasitas: 2, children: [] },
-        { idRoom: 3, namaRoom: "Klinik Kepala Balon", jenisPenyakit: "Kepala Balon", kapasitas: 1, children: [] },
-        { idRoom: 4, namaRoom: "Klinik Bersin Pelangi", jenisPenyakit: "Bersin Pelangi", kapasitas: 2, children: [] },
-        { idRoom: 5, namaRoom: "Klinik Demam Panggung", jenisPenyakit: "Demam Panggung", kapasitas: 2, children: [] }
+        { idRoom: 3, namaRoom: "Poli Saraf", jenisPenyakit: "Migrain", kapasitas: 1, children: [] },
+        { idRoom: 4, namaRoom: "Poli THT", jenisPenyakit: "Alergi", kapasitas: 2, children: [] },
+        { idRoom: 5, namaRoom: "Poli Jiwa", jenisPenyakit: "Stres", kapasitas: 2, children: [] }
       ];
       stats = { totalTerdaftar: 0, totalDarurat: 0, totalSelesai: 0, totalBatal: 0 };
       logs = [];
 
       daftarInternal({ idPasien: 101, namaPasien: "Budi", penyakit: "Umum", urgensi: 1, status: "menunggu" }, true);
-      daftarInternal({ idPasien: 102, namaPasien: "Sari", penyakit: "Kepala Balon", urgensi: 1, status: "menunggu" }, true);
+      daftarInternal({ idPasien: 102, namaPasien: "Sari", penyakit: "Migrain", urgensi: 1, status: "menunggu" }, true);
       daftarInternal({ idPasien: 103, namaPasien: "Andi", penyakit: "Jantung", urgensi: 2, status: "menunggu" }, true);
       addLog("Simulasi direset dengan data awal sistem.", true, "initHospital()");
       setStageToast("Simulasi siap! Antrean awal: Andi (Darurat), Budi, Sari.");
