@@ -1,8 +1,14 @@
 #include "mll.h"
 #include <cctype>
 #include <iostream>
+#include <sstream>
 
 namespace {
+std::string intToStrLocal(int v) {
+    std::ostringstream oss;
+    oss << v;
+    return oss.str();
+}
 std::string toLowerStr(const std::string& s) {
     std::string out = s;
     for (size_t i = 0; i < out.size(); ++i) {
@@ -32,7 +38,7 @@ adrRoom cariRoom(const ListRoom& L, int idRoom) {
 }
 
 bool tambahRoom(ListRoom& L, const Room& R) {
-    if (R.kapasitas <= 0 || cariRoom(L, R.idRoom) != nullptr) {
+    if (R.idRoom <= 0 || R.kapasitas <= 0 || cariRoom(L, R.idRoom) != nullptr) {
         return false;
     }
 
@@ -85,6 +91,27 @@ bool hapusRoom(ListRoom& L, int idRoom, std::string& pesan) {
 
     pesan = "Room " + curr->info.namaRoom + " berhasil dihapus.";
     delete curr;
+    return true;
+}
+
+bool ubahKapasitas(ListRoom& L, int idRoom, int kapasitasBaru, std::string& pesan) {
+    if (kapasitasBaru < 1) {
+        pesan = "Kapasitas baru harus minimal 1.";
+        return false;
+    }
+    adrRoom curr = cariRoom(L, idRoom);
+    if (curr == nullptr) {
+        pesan = "Room tidak ditemukan.";
+        return false;
+    }
+    if (kapasitasBaru < curr->info.jumlahPasien) {
+        pesan = "Kapasitas baru (" + intToStrLocal(kapasitasBaru) +
+                ") lebih kecil dari pasien aktif (" + intToStrLocal(curr->info.jumlahPasien) + ").";
+        return false;
+    }
+    curr->info.kapasitas = kapasitasBaru;
+    pesan = "Kapasitas Room " + curr->info.namaRoom + " diubah menjadi " +
+            intToStrLocal(kapasitasBaru) + ".";
     return true;
 }
 

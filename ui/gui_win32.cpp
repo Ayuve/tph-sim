@@ -46,6 +46,9 @@ enum ControlID {
     ID_BTN_ADD_ROOM   = 1205,
     ID_EDIT_R_DEL_ID  = 1206,
     ID_BTN_DEL_ROOM   = 1207,
+    ID_EDIT_R_CAP_ID  = 1208,
+    ID_EDIT_R_CAP_VAL = 1209,
+    ID_BTN_EDIT_CAP   = 1210,
 
     // Tab Cari & Statistik
     ID_EDIT_CARI      = 1301,
@@ -94,7 +97,7 @@ struct AppState {
     // Handle kontrol penting
     HWND hEditPId, hEditPNama, hComboPSakit, hComboPUrg;
     HWND hEditActRoom, hEditActPid, hEditActTuj;
-    HWND hEditRId, hEditRNama, hEditRSakit, hEditRKap, hEditRDelId;
+    HWND hEditRId, hEditRNama, hEditRSakit, hEditRKap, hEditRDelId, hEditRCapId, hEditRCapVal;
     HWND hEditCari, hEditHasil;
     HWND hBtnTabPasien, hBtnTabRoom, hBtnTabStats;
 };
@@ -360,6 +363,17 @@ void createControls(HWND hwnd) {
     y += 34;
     addButton(hwnd, ID_BTN_DEL_ROOM, "- Hapus Room", px, y, pw - 5, 32, gApp.tabRoomCtrls);
 
+    y += 46;
+    addLabel(hwnd, "UBAH KAPASITAS ROOM", px, y, pw, 18, gApp.tabRoomCtrls, gApp.fontBold);
+    y += 22;
+    addLabel(hwnd, "ID Room:", px, y + 3, 95, 18, gApp.tabRoomCtrls, gApp.fontNormal);
+    gApp.hEditRCapId = addEdit(hwnd, ID_EDIT_R_CAP_ID, "1", px + 100, y, 190, 24, gApp.tabRoomCtrls);
+    y += 30;
+    addLabel(hwnd, "Kap. Baru:", px, y + 3, 95, 18, gApp.tabRoomCtrls, gApp.fontNormal);
+    gApp.hEditRCapVal = addEdit(hwnd, ID_EDIT_R_CAP_VAL, "2", px + 100, y, 190, 24, gApp.tabRoomCtrls);
+    y += 34;
+    addButton(hwnd, ID_BTN_EDIT_CAP, "Ubah Kapasitas", px, y, pw - 5, 32, gApp.tabRoomCtrls);
+
     // ================= TAB 2: CARI & STATISTIK =================
     y = 122;
     addLabel(hwnd, "CARI PASIEN (QUEUE & ROOM)", px, y, pw, 18, gApp.tabStatsCtrls, gApp.fontBold);
@@ -401,11 +415,11 @@ void paintCanvas(HWND hwnd) {
     drawSolidRect(memDC, hdrRc, RGB(17, 94, 89));
 
     RECT titleRc = {18, 8, 595, 34};
-    drawTextBox(memDC, "TPH-SIM :: SIMULASI ANTREAN & PENANGANAN PASIEN", titleRc, gApp.fontTitle,
+    drawTextBox(memDC, "RS ANTRE SEHAT :: SIMULASI ANTREAN & PENANGANAN PASIEN", titleRc, gApp.fontTitle,
                 RGB(255, 255, 255), DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     RECT subRc = {18, 34, 595, 54};
-    drawTextBox(memDC, "Queue (FIFO + Sisip Darurat) & Multi Linked List  |  Terinspirasi game Two Point Hospital",
+    drawTextBox(memDC, "Struktur Data: Queue (FIFO + Sisip Darurat) & Multi Linked List",
                 subRc, gApp.fontSmall, RGB(204, 251, 241), DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     // Live KPI pills di kanan header
@@ -629,7 +643,7 @@ void paintCanvas(HWND hwnd) {
     // ================= FOOTER IDENTITAS PENCIPTA (HKI) =================
     RECT ftrRc = {14, 702, w - 14, 732};
     drawTextBox(memDC,
-                "TPH-SIM (c) 2026 Kelompok 1: Eky Ayu Veriska, Dina Fithratul Khilma, Carrissa Asti Widya Artanti  |  Struktur Data - Universitas Telkom",
+                "RS Antre Sehat (c) 2026 Kelompok 1: Eky Ayu Veriska, Dina Fithratul Khilma, Carrissa Asti Widya Artanti  |  Struktur Data - Universitas Telkom",
                 ftrRc, gApp.fontSmall, RGB(100, 116, 139), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
     // Salin ke layar
@@ -738,8 +752,8 @@ void handleCommand(HWND hwnd, int id) {
             R.kapasitas = rKap;
             R.jumlahPasien = 0;
 
-            if (R.namaRoom.empty() || R.jenisPenyakit.empty()) {
-                msg = "Nama Room dan jenis penyakit tidak boleh kosong.";
+            if (R.idRoom <= 0 || R.kapasitas <= 0 || R.namaRoom.empty() || R.jenisPenyakit.empty()) {
+                msg = "ID Room dan Kapasitas harus positif; nama & penyakit wajib diisi.";
                 break;
             }
             ok = tambahRoom(gApp.rooms, R);
@@ -759,6 +773,16 @@ void handleCommand(HWND hwnd, int id) {
                 break;
             }
             ok = hapusRoom(gApp.rooms, rId, msg);
+            break;
+        }
+
+        case ID_BTN_EDIT_CAP: {
+            int rId = 0, kapBaru = 0;
+            if (!parseCtrlInt(gApp.hEditRCapId, rId) || !parseCtrlInt(gApp.hEditRCapVal, kapBaru)) {
+                msg = "ID Room dan Kapasitas Baru harus berupa angka.";
+                break;
+            }
+            ok = ubahKapasitas(gApp.rooms, rId, kapBaru, msg);
             break;
         }
 
@@ -948,13 +972,13 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
 int runHospitalGUI(HINSTANCE hInstance, int nCmdShow) {
     initHospital(gApp.antrean, gApp.rooms, gApp.stats, true);
-    gApp.lastMessage = "TPH-Sim GUI siap! Klik kartu Room/Pasien atau gunakan form aksi di kanan.";
+    gApp.lastMessage = "RS Antre Sehat GUI siap! Klik kartu Room/Pasien atau gunakan form aksi di kanan.";
     gApp.lastSuccess = true;
     gApp.activeTab = 0;
     gApp.selectedRoomId = 1;
     gApp.selectedPatientId = 103;
 
-    const char* clsName = "TPHSimWindowClass";
+    const char* clsName = "RSAntreSehatWindowClass";
     WNDCLASSEXA wc = {};
     wc.cbSize = sizeof(wc);
     wc.lpfnWndProc = WndProc;
@@ -972,7 +996,7 @@ int runHospitalGUI(HINSTANCE hInstance, int nCmdShow) {
     AdjustWindowRect(&wr, style, FALSE);
 
     HWND hwnd = CreateWindowExA(
-        0, clsName, "TPH-SIM :: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)",
+        0, clsName, "RS Antre Sehat :: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)",
         style, CW_USEDEFAULT, CW_USEDEFAULT,
         wr.right - wr.left, wr.bottom - wr.top,
         nullptr, nullptr, hInstance, nullptr);

@@ -15,7 +15,7 @@ int main() {
 
     initHospital(antreanPasien, daftarRoom, stats, true);
 
-    std::string lastMessage = "Simulasi TPH-Sim siap dijalankan dengan data awal Two Point Hospital.";
+    std::string lastMessage = "Simulasi RS Antre Sehat siap dijalankan.";
     bool lastSuccess = true;
 
     int pilihan = -1;
@@ -64,7 +64,7 @@ int main() {
                 lastSuccess = true;
                 break;
             case 0:
-                std::cout << "\nTerima kasih telah menggunakan TPH-Sim!\n";
+                std::cout << "\nTerima kasih telah menggunakan RS Antre Sehat!\n";
                 break;
             default:
                 lastMessage = "Pilihan menu tidak tersedia. Pilih angka 0 sampai 10.";

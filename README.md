@@ -1,15 +1,15 @@
-# TPH-SIM: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)
+# RS Antre Sehat: Simulasi Antrean dan Penanganan Pasien (Queue & Multi Linked List)
 
-Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom(2026).
+Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom (2026).
 
-Aplikasi simulasi antrean pasien dan penanganan ruang perawatan rumah sakit yang terinspirasi dari mekanik pada game **Two Point Hospital**:
+Aplikasi simulasi antrean pasien dan penanganan ruang perawatan rumah sakit:
 1. **Patient Queue** menggunakan struktur data **Linked List Queue** dengan sisip prioritas (pasien darurat didahulukan, urutan FIFO antar tingkat urgensi tetap terjaga) serta batas kapasitas maksimal antrean.
 2. **Room Treatment** menggunakan struktur data **Multi Linked List (1-to-Many)** di mana setiap `Room` berperan sebagai *parent* (`ElmRoom`) dan pasien yang sedang ditangani berperan sebagai *child* (`ElmPasien`).
 
-Dilengkapi dengan **implementasi C++ (Desktop GUI & Console)** serta **Web Interactive Flow Visualizer** sebagai media bantu pemahaman alur tim:
+Dilengkapi dengan **implementasi C++ (Desktop GUI & Console)** serta **Game Simulasi Web Interaktif** (`web/index.html`):
 1. **Desktop GUI (Win32 Native C++)** — Jendela aplikasi visual dengan kartu antrean pasien, denah visual *Treatment Rooms*, interaksi klik kartu, dan panel kontrol (`tph_sim_gui.exe`).
 2. **Terminal Dashboard UI (Console)** — Tampilan menu & dashboard berbasis teks (`tph_sim.exe`).
-3. **Web Flow Visualizer (`web/index.html`)** — Simulasi alur interaktif di browser: **[tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)**
+3. **Web Game Visualizer (`web/index.html`)** — Simulasi animasi 2D interaktif di browser: **[tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)**
 
 > 🌐 **Live Web Visualizer:** [https://tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)
 
@@ -70,7 +70,7 @@ g++ -std=c++11 -Wall -Wextra -Icore -Iui main.cpp core/queue.cpp core/mll.cpp co
 
 ## Panduan Penggunaan Menu
 
-Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Poli Jantung`, `Poli Umum`, `Klinik Kepala Balon`, `Klinik Bersin Pelangi`, `Klinik Demam Panggung` — terinspirasi dari mekanik *Two Point Hospital*) dan 3 pasien awal di antrean reception.
+Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Poli Jantung`, `Poli Umum`, `Klinik Kepala Balon`, `Klinik Bersin Pelangi`, `Klinik Demam Panggung`) dan 3 pasien awal di antrean reception.
 
 | Menu | Fitur | Struktur Data / Subprogram |
 | :--- | :--- | :--- |
@@ -82,6 +82,6 @@ Saat program dimulai, sistem otomatis memuat 5 *room* awal (`Poli Jantung`, `Pol
 | **6** | **Pindah Pasien Antar Room** | `pindahPasien` (melepas dan menyambung pointer child antar parent room) |
 | **7** | **Hapus Pasien dari Antrean** | `batalkanAntrean` / `hapusPasienAntrean` |
 | **8** | **Selesaikan Treatment** | `selesaikanTreatment` (`deletePasien` dari room, update status & kapasitas) |
-| **9** | **Kelola Room** | `tambahRoom` / `hapusRoom` (hanya jika room kosong) |
+| **9** | **Kelola Room** | `tambahRoom` / `hapusRoom` / `ubahKapasitas` |
 | **10** | **Statistik Operasional** | Ringkasan beban antrean, utilisasi room (%), dan distribusi penyakit |
 | **0** | **Keluar** | Membersihkan seluruh memori dinamis (`destroyQueue`, `destroyListRoom`) |

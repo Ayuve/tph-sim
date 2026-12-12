@@ -92,6 +92,10 @@ int readInt(const std::string& prompt) {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             return value;
         }
+        if (std::cin.eof()) {
+            std::cout << "\n";
+            return 0;
+        }
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << cYellow() << "  [!] Input harus berupa angka. Coba lagi.\n" << cReset();
@@ -122,7 +126,7 @@ void renderDashboard(const Queue& Q, const ListRoom& L, const HospitalStats& sta
     // Header
     std::cout << cCyan() << cBold()
               << "+==============================================================================+\n"
-              << "|              TPH-SIM :: SIMULASI ANTREAN DAN PENANGANAN PASIEN               |\n"
+              << "|           RS ANTRE SEHAT :: SIMULASI ANTREAN DAN PENANGANAN PASIEN           |\n"
               << "| Struktur Data: Queue & Multi Linked List | Kelompok 1 (2026) - Univ. Telkom  |\n"
               << "+==============================================================================+\n"
               << cReset();
@@ -355,7 +359,8 @@ void handleMenuSelesaikanTreatment(ListRoom& L, HospitalStats& stats, std::strin
 void handleMenuKelolaRoom(ListRoom& L, std::string& msg, bool& ok) {
     std::cout << "\n--- Kelola Room ---\n"
               << "  1. Tambah Room Baru\n"
-              << "  2. Hapus Room (hanya jika kosong)\n";
+              << "  2. Hapus Room (hanya jika kosong)\n"
+              << "  3. Ubah Kapasitas Room\n";
     int pilih = readInt("Pilihan: ");
 
     if (pilih == 1) {
@@ -366,7 +371,10 @@ void handleMenuKelolaRoom(ListRoom& L, std::string& msg, bool& ok) {
         R.kapasitas = readInt("Kapasitas maksimal   : ");
         R.jumlahPasien = 0;
 
-        if (tambahRoom(L, R)) {
+        if (R.idRoom <= 0 || R.namaRoom.empty() || R.jenisPenyakit.empty()) {
+            ok = false;
+            msg = "Gagal menambah room (ID harus positif, nama & penyakit wajib diisi).";
+        } else if (tambahRoom(L, R)) {
             ok = true;
             msg = "Room " + R.namaRoom + " berhasil ditambahkan.";
         } else {
@@ -376,6 +384,10 @@ void handleMenuKelolaRoom(ListRoom& L, std::string& msg, bool& ok) {
     } else if (pilih == 2) {
         int idRoom = readInt("ID Room yang akan dihapus: ");
         ok = hapusRoom(L, idRoom, msg);
+    } else if (pilih == 3) {
+        int idRoom = readInt("ID Room yang diubah      : ");
+        int kapBaru = readInt("Kapasitas baru (>= 1)    : ");
+        ok = ubahKapasitas(L, idRoom, kapBaru, msg);
     } else {
         ok = false;
         msg = "Pilihan pengelolaan room tidak valid.";

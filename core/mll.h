@@ -9,6 +9,7 @@ void createList(ListRoom& L);
 bool tambahRoom(ListRoom& L, const Room& R);
 adrRoom cariRoom(const ListRoom& L, int idRoom);
 bool hapusRoom(ListRoom& L, int idRoom, std::string& pesan);
+bool ubahKapasitas(ListRoom& L, int idRoom, int kapasitasBaru, std::string& pesan);
 
 bool cekKapasitas(adrRoom R);
 bool insertPasien(adrRoom R, const Pasien& P);
