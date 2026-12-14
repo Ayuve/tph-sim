@@ -1186,6 +1186,23 @@
       font-weight: 600;
       margin-bottom: 10px;
     }
+    .modal-feedback {
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .modal-feedback.err {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+    .modal-feedback.ok {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: var(--accent-dark);
+    }
     .modal-form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1329,11 +1346,11 @@
         <div class="modal-form-grid">
           <div class="mini-field">
             <label>ID Pasien</label>
-            <input type="number" id="inPid" value="104" />
+            <input type="number" id="inPid" value="104" min="1" step="1" inputmode="numeric" data-positive-int="1" />
           </div>
           <div class="mini-field">
-            <label>Nama Pasien</label>
-            <input type="text" id="inPname" placeholder="Contoh: Rina" />
+            <label>Nama Pasien (Huruf Saja)</label>
+            <input type="text" id="inPname" placeholder="Contoh: Rina" maxlength="40" data-alpha-only="1" />
           </div>
           <div class="mini-field">
             <label>Penyakit / Keluhan</label>
@@ -1353,6 +1370,7 @@
             </select>
           </div>
         </div>
+        <div id="modalDaftarFeedback" class="modal-feedback hidden"></div>
         <div style="display:flex; justify-content:center;">
           <button class="sprite-btn" onclick="uiDaftarPasien()" title="Daftarkan Pasien ke Antrean" aria-label="Daftar Pasien">
             <img src="assets/ui/tombol_daftar.png" alt="Daftar" style="max-width:160px;" />
@@ -1372,17 +1390,18 @@
         <div class="dock-act-inputs">
           <div class="mini-field">
             <label>ID Room</label>
-            <input type="number" id="actRoom" value="1" />
+            <input type="number" id="actRoom" value="1" min="1" step="1" inputmode="numeric" data-positive-int="1" />
           </div>
           <div class="mini-field">
             <label>ID Pasien</label>
-            <input type="number" id="actPid" value="103" />
+            <input type="number" id="actPid" value="103" min="1" step="1" inputmode="numeric" data-positive-int="1" />
           </div>
           <div class="mini-field">
             <label>Tujuan Pindah</label>
-            <input type="number" id="actTuj" placeholder="ID" />
+            <input type="number" id="actTuj" placeholder="ID" min="1" step="1" inputmode="numeric" data-positive-int="1" />
           </div>
         </div>
+        <div id="modalAksiFeedback" class="modal-feedback hidden"></div>
         <div class="dock-btns">
           <button class="sprite-btn" onclick="uiManualAssign()" title="Panggil Pasien Terdepan ke ID Room" aria-label="Panggil">
             <img src="assets/ui/tombol_panggil.png" alt="Panggil" />
@@ -1405,27 +1424,28 @@
           <h3>&#127973; Kelola Room &amp; Kapasitas</h3>
           <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
         </div>
+        <div id="modalRoomFeedback" class="modal-feedback hidden"></div>
         <div class="utility-grid" style="margin-bottom:0;">
           <div>
             <div style="font-size:0.78rem; font-weight:700; color:var(--accent-dark); margin-bottom:6px;">TAMBAH ROOM BARU</div>
             <div class="form-row-2">
               <div class="mini-field">
                 <label>ID Room Baru</label>
-                <input type="number" id="rId" value="6" />
+                <input type="number" id="rId" value="6" min="1" step="1" inputmode="numeric" data-positive-int="1" />
               </div>
               <div class="mini-field">
                 <label>Nama Room</label>
-                <input type="text" id="rName" value="Poli Umum 2" />
+                <input type="text" id="rName" value="Poli Umum 2" maxlength="40" data-room-name="1" />
               </div>
             </div>
             <div class="form-row-2">
               <div class="mini-field">
                 <label>Penyakit Ditangani</label>
-                <input type="text" id="rDisease" value="Umum" />
+                <input type="text" id="rDisease" value="Umum" maxlength="30" data-alpha-only="1" />
               </div>
               <div class="mini-field">
                 <label>Kapasitas Maksimal</label>
-                <input type="number" id="rCap" value="3" />
+                <input type="number" id="rCap" value="3" min="1" step="1" inputmode="numeric" data-positive-int="1" />
               </div>
             </div>
             <button class="btn" onclick="uiTambahRoom()">+ Tambah Room</button>
@@ -1436,11 +1456,11 @@
             <div class="form-row-2">
               <div class="mini-field">
                 <label>ID Room</label>
-                <input type="number" id="rEditId" value="1" />
+                <input type="number" id="rEditId" value="1" min="1" step="1" inputmode="numeric" data-positive-int="1" />
               </div>
               <div class="mini-field">
-                <label>Kapasitas Baru</label>
-                <input type="number" id="rEditCap" value="2" />
+                <label>Kapasitas Baru (Min 1)</label>
+                <input type="number" id="rEditCap" value="2" min="1" step="1" inputmode="numeric" data-positive-int="1" />
               </div>
             </div>
             <button class="btn secondary" style="margin-bottom:10px;" onclick="uiUbahKapasitas()">Ubah Kapasitas</button>
@@ -1448,7 +1468,7 @@
             <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:end;">
               <div class="mini-field">
                 <label>ID Room Dihapus (Kosong)</label>
-                <input type="number" id="rDelId" placeholder="ID Room" />
+                <input type="number" id="rDelId" placeholder="ID Room" min="1" step="1" inputmode="numeric" data-positive-int="1" />
               </div>
               <button class="btn danger" style="width:auto; padding:6px 12px;" onclick="uiHapusRoom()">- Hapus Room</button>
             </div>
@@ -1589,8 +1609,71 @@
 
     function parseStrictInt(val) {
       const s = String(val ?? "").trim();
-      if (!/^-?\d+$/.test(s)) return NaN;
-      return Number(s);
+      if (!/^\d+$/.test(s)) return NaN;
+      const num = Number(s);
+      return Number.isSafeInteger(num) ? num : NaN;
+    }
+
+    function isValidAlphaOnly(str) {
+      return /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(String(str ?? "").trim());
+    }
+
+    function isValidRoomName(str) {
+      return /^(?=.*[A-Za-z])[A-Za-z0-9]+(?:\s+[A-Za-z0-9]+)*$/.test(String(str ?? "").trim());
+    }
+
+    function showModalFeedback(elId, msg, ok = false) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `modal-feedback ${ok ? "ok" : "err"}`;
+    }
+
+    function clearModalFeedback() {
+      document.querySelectorAll(".modal-feedback").forEach(el => {
+        el.textContent = "";
+        el.className = "modal-feedback hidden";
+      });
+    }
+
+    function setupInputGuards() {
+      document.querySelectorAll("input[data-positive-int]").forEach(inp => {
+        inp.addEventListener("keydown", (ev) => {
+          if (["-", "+", ".", ",", "e", "E"].includes(ev.key)) {
+            ev.preventDefault();
+          }
+        });
+        inp.addEventListener("input", () => {
+          const cleaned = inp.value.replace(/[^\d]/g, "");
+          if (inp.value !== cleaned) inp.value = cleaned;
+        });
+      });
+
+      document.querySelectorAll("input[data-alpha-only]").forEach(inp => {
+        inp.addEventListener("keydown", (ev) => {
+          if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.key.length > 1) return;
+          if (!/^[A-Za-z ]$/.test(ev.key)) {
+            ev.preventDefault();
+          }
+        });
+        inp.addEventListener("input", () => {
+          const cleaned = inp.value.replace(/[^A-Za-z\s]/g, "").replace(/\s{2,}/g, " ");
+          if (inp.value !== cleaned) inp.value = cleaned;
+        });
+      });
+
+      document.querySelectorAll("input[data-room-name]").forEach(inp => {
+        inp.addEventListener("keydown", (ev) => {
+          if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.key.length > 1) return;
+          if (!/^[A-Za-z0-9 ]$/.test(ev.key)) {
+            ev.preventDefault();
+          }
+        });
+        inp.addEventListener("input", () => {
+          const cleaned = inp.value.replace(/[^A-Za-z0-9\s]/g, "").replace(/\s{2,}/g, " ");
+          if (inp.value !== cleaned) inp.value = cleaned;
+        });
+      });
     }
 
     function playSound(name) {
@@ -1903,19 +1986,44 @@
     }
 
     function daftarInternal(P, silent = false) {
-      if (!Number.isInteger(P.idPasien) || P.idPasien <= 0 || !P.namaPasien.trim() || !P.penyakit.trim()) {
-        addLog("Data pasien tidak valid (ID harus bilangan bulat positif dan nama/penyakit wajib diisi).", false);
-        setStageToast("Data pasien tidak valid.", true);
+      const namaClean = String(P.namaPasien ?? "").trim().replace(/\s+/g, " ");
+      const penyakitClean = String(P.penyakit ?? "").trim().replace(/\s+/g, " ");
+      P.namaPasien = namaClean;
+      P.penyakit = penyakitClean;
+
+      if (!Number.isInteger(P.idPasien) || P.idPasien < 1) {
+        const msg = "ID Pasien harus bilangan bulat minimal 1 (tidak boleh 0 atau minus).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalDaftarFeedback", msg, false);
+        return false;
+      }
+      if (!namaClean || !isValidAlphaOnly(namaClean)) {
+        const msg = "Nama pasien wajib diisi dan hanya boleh berisi huruf (tanpa angka/simbol).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalDaftarFeedback", msg, false);
+        return false;
+      }
+      if (!penyakitClean || !isValidAlphaOnly(penyakitClean)) {
+        const msg = "Penyakit wajib diisi dan hanya boleh berisi huruf.";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalDaftarFeedback", msg, false);
         return false;
       }
       if (patientExists(P.idPasien)) {
-        addLog(`ID Pasien [${P.idPasien}] sudah ada di sistem.`, false);
-        setStageToast(`ID Pasien [${P.idPasien}] sudah dipakai.`, true);
+        const msg = `ID Pasien [${P.idPasien}] sudah dipakai di sistem.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalDaftarFeedback", msg, false);
         return false;
       }
       if (queue.length >= MAX_QUEUE) {
-        addLog(`Antrean penuh (${queue.length}/${MAX_QUEUE}).`, false, "isFull(Q) == true");
-        setStageToast(`Antrean penuh (${queue.length}/${MAX_QUEUE})!`, true);
+        const msg = `Antrean penuh (${queue.length}/${MAX_QUEUE}).`;
+        addLog(msg, false, "isFull(Q) == true");
+        setStageToast(msg, true);
+        showModalFeedback("modalDaftarFeedback", msg, false);
         return false;
       }
 
@@ -1945,33 +2053,43 @@
       return true;
     }
 
-    function assignToRoom(idRoom) {
-      if (!Number.isInteger(idRoom) || idRoom <= 0) {
-        addLog("ID Room tidak valid.", false);
-        setStageToast("ID Room harus bilangan bulat positif.", true);
-        return;
+    function assignToRoom(idRoom, feedbackId = "") {
+      if (!Number.isInteger(idRoom) || idRoom < 1) {
+        const msg = "ID Room harus bilangan bulat minimal 1 (tidak boleh 0 atau minus).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        return false;
       }
       if (queue.length === 0) {
+        const msg = "Antrean kosong, belum ada pasien untuk dipanggil.";
         addLog("Antrean kosong.", false, "isEmpty(Q) == true");
-        setStageToast("Antrean kosong, belum ada pasien untuk dipanggil.");
-        return;
+        setStageToast(msg);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        return false;
       }
       const room = rooms.find(r => r.idRoom === idRoom);
       if (!room) {
-        addLog(`Room ${idRoom} tidak ditemukan.`, false, "cariRoom(L, idRoom) == nullptr");
-        setStageToast(`Room ${idRoom} tidak ditemukan.`, true);
-        return;
+        const msg = `Room ${idRoom} tidak ditemukan.`;
+        addLog(msg, false, "cariRoom(L, idRoom) == nullptr");
+        setStageToast(msg, true);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        return false;
       }
       const front = queue[0];
       if (room.jenisPenyakit.toLowerCase() !== front.penyakit.toLowerCase()) {
-        addLog(`Penyakit ${front.namaPasien} (${front.penyakit}) tidak cocok dengan ${room.namaRoom} (${room.jenisPenyakit}).`, false);
+        const msg = `Penyakit ${front.namaPasien} (${front.penyakit}) tidak cocok dengan ${room.namaRoom} (${room.jenisPenyakit}).`;
+        addLog(msg, false);
         setStageToast(`${front.namaPasien} (${front.penyakit}) bukan untuk ${room.namaRoom}.`, true);
-        return;
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        return false;
       }
       if (room.children.length >= room.kapasitas) {
-        addLog(`${room.namaRoom} penuh (${room.children.length}/${room.kapasitas}), pasien tetap di antrean.`, false, "cekKapasitas(R) == false");
+        const msg = `${room.namaRoom} sudah penuh (${room.children.length}/${room.kapasitas}), pasien tetap di antrean.`;
+        addLog(msg, false, "cekKapasitas(R) == false");
         setStageToast(`${room.namaRoom} sudah penuh!`, true);
-        return;
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        return false;
       }
 
       animatePatientToRoom(front, idRoom);
@@ -1979,12 +2097,16 @@
       p.status = "ditangani";
       room.children.push(p);
       playSound("panggil");
+      const okMsg = `[${p.idPasien}] ${p.namaPasien} dipanggil ke ${room.namaRoom}.`;
       addLog(`${p.namaPasien} dipanggil dari HEAD antrean ke ${room.namaRoom}.`, true, "dequeue(Q, P) -> insertPasien(R, P)");
-      setStageToast(`[${p.idPasien}] ${p.namaPasien} berjalan menuju ${room.namaRoom}.`);
+      setStageToast(okMsg);
+      if (feedbackId) showModalFeedback(feedbackId, okMsg, true);
+      return true;
     }
 
     function openModal(id) {
       closeModal();
+      clearModalFeedback();
       const el = document.getElementById(id);
       if (el) el.classList.remove("hidden");
     }
@@ -2038,111 +2160,191 @@
 
     function uiManualAssign() {
       const idRoom = parseStrictInt(document.getElementById("actRoom").value);
-      assignToRoom(idRoom);
+      assignToRoom(idRoom, "modalAksiFeedback");
       render();
     }
 
-    function selesaikanDirect(idRoom, idPasien) {
-      if (!Number.isInteger(idRoom) || !Number.isInteger(idPasien)) {
-        addLog("ID Room dan ID Pasien harus berupa bilangan bulat.", false);
-        setStageToast("ID Room / ID Pasien tidak valid.", true);
+    function selesaikanDirect(idRoom, idPasien, feedbackId = "") {
+      if (!Number.isInteger(idRoom) || idRoom < 1 || !Number.isInteger(idPasien) || idPasien < 1) {
+        const msg = "ID Room dan ID Pasien harus bilangan bulat minimal 1 (tidak boleh minus).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
         render();
         return;
       }
       const room = rooms.find(r => r.idRoom === idRoom);
-      if (!room) { addLog("Room tidak ditemukan.", false); render(); return; }
+      if (!room) {
+        const msg = `Room ${idRoom} tidak ditemukan.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        render();
+        return;
+      }
       const idx = room.children.findIndex(p => p.idPasien === idPasien);
-      if (idx === -1) { addLog(`Pasien ${idPasien} tidak ada di ${room.namaRoom}.`, false); render(); return; }
+      if (idx === -1) {
+        const msg = `Pasien ${idPasien} tidak ada di ${room.namaRoom}.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        render();
+        return;
+      }
       const [done] = room.children.splice(idx, 1);
       stats.totalSelesai++;
       playSound("selesai");
       triggerRoomDonePop(idRoom);
       animatePatientExit(done, idRoom);
+      const okMsg = `Treatment [${done.idPasien}] ${done.namaPasien} di ${room.namaRoom} selesai!`;
       addLog(`Treatment ${done.namaPasien} selesai di ${room.namaRoom}.`, true, "deletePasien(R, idPasien)");
-      setStageToast(`Treatment [${done.idPasien}] ${done.namaPasien} selesai!`);
+      setStageToast(okMsg);
+      if (feedbackId) showModalFeedback(feedbackId, okMsg, true);
       render();
     }
 
     function uiSelesai() {
       const idRoom = parseStrictInt(document.getElementById("actRoom").value);
       const idPid = parseStrictInt(document.getElementById("actPid").value);
-      selesaikanDirect(idRoom, idPid);
+      selesaikanDirect(idRoom, idPid, "modalAksiFeedback");
     }
 
     function uiPindahRoom() {
       const idAsal = parseStrictInt(document.getElementById("actRoom").value);
       const idPid = parseStrictInt(document.getElementById("actPid").value);
       const idTuj = parseStrictInt(document.getElementById("actTuj").value);
-      if (!Number.isInteger(idAsal) || !Number.isInteger(idPid) || !Number.isInteger(idTuj)) {
-        addLog("ID Room asal, ID Pasien, dan Tujuan Pindah harus bilangan bulat.", false);
+      if (!Number.isInteger(idAsal) || idAsal < 1 || !Number.isInteger(idPid) || idPid < 1 || !Number.isInteger(idTuj) || idTuj < 1) {
+        const msg = "ID Room asal, ID Pasien, dan Tujuan Pindah harus bilangan bulat minimal 1.";
+        addLog(msg, false);
+        showModalFeedback("modalAksiFeedback", msg, false);
         render();
         return;
       }
-      if (idAsal === idTuj) { addLog("Room asal dan tujuan sama.", false); render(); return; }
+      if (idAsal === idTuj) {
+        const msg = "Room asal dan tujuan sama.";
+        addLog(msg, false);
+        showModalFeedback("modalAksiFeedback", msg, false);
+        render();
+        return;
+      }
       const asal = rooms.find(r => r.idRoom === idAsal);
       const tuj = rooms.find(r => r.idRoom === idTuj);
-      if (!asal || !tuj) { addLog("Room asal/tujuan tidak ditemukan.", false); render(); return; }
-      if (tuj.children.length >= tuj.kapasitas) { addLog("Room tujuan penuh.", false); render(); return; }
+      if (!asal || !tuj) {
+        const msg = "Room asal atau tujuan tidak ditemukan.";
+        addLog(msg, false);
+        showModalFeedback("modalAksiFeedback", msg, false);
+        render();
+        return;
+      }
+      if (tuj.children.length >= tuj.kapasitas) {
+        const msg = `Room tujuan (${tuj.namaRoom}) penuh.`;
+        addLog(msg, false);
+        showModalFeedback("modalAksiFeedback", msg, false);
+        render();
+        return;
+      }
       const idx = asal.children.findIndex(p => p.idPasien === idPid);
-      if (idx === -1) { addLog("Pasien tidak ditemukan di room asal.", false); render(); return; }
+      if (idx === -1) {
+        const msg = `Pasien ${idPid} tidak ditemukan di ${asal.namaRoom}.`;
+        addLog(msg, false);
+        showModalFeedback("modalAksiFeedback", msg, false);
+        render();
+        return;
+      }
       const p = asal.children[idx];
       if (p.penyakit.toLowerCase() !== tuj.jenisPenyakit.toLowerCase()) {
-        addLog(`Penyakit ${p.penyakit} tidak sesuai room tujuan (${tuj.jenisPenyakit}).`, false);
+        const msg = `Penyakit ${p.penyakit} tidak sesuai room tujuan (${tuj.jenisPenyakit}).`;
+        addLog(msg, false);
+        showModalFeedback("modalAksiFeedback", msg, false);
         render();
         return;
       }
       asal.children.splice(idx, 1);
       tuj.children.push(p);
       playSound("panggil");
+      const okMsg = `${p.namaPasien} pindah dari ${asal.namaRoom} ke ${tuj.namaRoom}.`;
       addLog(`${p.namaPasien} dipindahkan dari ${asal.namaRoom} ke ${tuj.namaRoom}.`, true, "pindahPasien(L, idPasien, asal, tujuan)");
-      setStageToast(`${p.namaPasien} pindah dari ${asal.namaRoom} ke ${tuj.namaRoom}.`);
+      setStageToast(okMsg);
+      showModalFeedback("modalAksiFeedback", okMsg, true);
       render();
     }
 
-    function batalDirect(idPid) {
-      if (!Number.isInteger(idPid)) {
-        addLog("ID Pasien harus berupa bilangan bulat.", false);
+    function batalDirect(idPid, feedbackId = "") {
+      if (!Number.isInteger(idPid) || idPid < 1) {
+        const msg = "ID Pasien harus bilangan bulat minimal 1 (tidak boleh minus).";
+        addLog(msg, false);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
         render();
         return;
       }
       const idx = queue.findIndex(p => p.idPasien === idPid);
-      if (idx === -1) { addLog(`Pasien ${idPid} tidak ditemukan di antrean.`, false); render(); return; }
+      if (idx === -1) {
+        const msg = `Pasien ${idPid} tidak ditemukan di antrean.`;
+        addLog(msg, false);
+        if (feedbackId) showModalFeedback(feedbackId, msg, false);
+        render();
+        return;
+      }
       const [removed] = queue.splice(idx, 1);
       stats.totalBatal++;
       playSound("klik");
+      const okMsg = `[${removed.idPasien}] ${removed.namaPasien} membatalkan antrean.`;
       addLog(`Pasien ${removed.namaPasien} membatalkan antrean.`, true, "hapusPasienAntrean(Q, idPasien)");
-      setStageToast(`[${removed.idPasien}] ${removed.namaPasien} membatalkan antrean.`);
+      setStageToast(okMsg);
+      if (feedbackId) showModalFeedback(feedbackId, okMsg, true);
       render();
     }
 
     function uiBatalAntrean() {
       const idPid = parseStrictInt(document.getElementById("actPid").value);
-      batalDirect(idPid);
+      batalDirect(idPid, "modalAksiFeedback");
     }
 
     function uiTambahRoom() {
       const idRoom = parseStrictInt(document.getElementById("rId").value);
-      const namaRoom = document.getElementById("rName").value.trim();
-      const jenisPenyakit = document.getElementById("rDisease").value.trim();
+      const namaRoom = document.getElementById("rName").value.trim().replace(/\s+/g, " ");
+      const jenisPenyakit = document.getElementById("rDisease").value.trim().replace(/\s+/g, " ");
       const kapasitas = parseStrictInt(document.getElementById("rCap").value);
 
-      if (!Number.isInteger(idRoom) || !Number.isInteger(kapasitas) || idRoom <= 0 || kapasitas <= 0 || !namaRoom || !jenisPenyakit) {
-        addLog("Gagal menambah room: ID dan kapasitas harus bilangan bulat positif, serta nama & penyakit wajib diisi.", false);
-        setStageToast("ID Room dan kapasitas wajib bilangan bulat > 0.", true);
+      if (!Number.isInteger(idRoom) || idRoom < 1 || !Number.isInteger(kapasitas) || kapasitas < 1) {
+        const msg = "ID Room dan Kapasitas Maksimal harus bilangan bulat minimal 1 (tidak boleh 0 atau minus).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
+        render();
+        return;
+      }
+      if (!namaRoom || !isValidRoomName(namaRoom)) {
+        const msg = "Nama Room wajib mengandung huruf (hanya huruf, angka, dan spasi; bukan angka saja).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
+        render();
+        return;
+      }
+      if (!jenisPenyakit || !isValidAlphaOnly(jenisPenyakit)) {
+        const msg = "Penyakit Ditangani wajib diisi dan hanya boleh berisi huruf (tanpa angka/simbol).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       if (rooms.some(r => r.idRoom === idRoom)) {
-        addLog(`Gagal menambah room: ID Room ${idRoom} sudah terdaftar.`, false);
-        setStageToast(`ID Room ${idRoom} sudah ada.`, true);
+        const msg = `ID Room ${idRoom} sudah terdaftar.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       rooms.push({ idRoom, namaRoom, jenisPenyakit, kapasitas, children: [] });
       document.getElementById("rId").value = idRoom + 1;
       playSound("klik");
+      const okMsg = `Room baru [${idRoom}] ${namaRoom} (kapasitas ${kapasitas}) ditambahkan.`;
       addLog(`Room ${namaRoom} ditambahkan sebagai parent baru.`, true, "tambahRoom(L, R)");
-      setStageToast(`Room baru [${idRoom}] ${namaRoom} ditambahkan.`);
+      setStageToast(okMsg);
+      showModalFeedback("modalRoomFeedback", okMsg, true);
       render();
     }
 
@@ -2150,50 +2352,73 @@
       const idRoom = parseStrictInt(document.getElementById("rEditId").value);
       const kapBaru = parseStrictInt(document.getElementById("rEditCap").value);
 
-      if (!Number.isInteger(idRoom) || !Number.isInteger(kapBaru) || kapBaru < 1) {
-        addLog("Gagal mengubah kapasitas: ID Room harus valid dan kapasitas minimal 1 (bilangan bulat).", false);
-        setStageToast("Kapasitas baru minimal 1 (bilangan bulat).", true);
+      if (!Number.isInteger(idRoom) || idRoom < 1 || !Number.isInteger(kapBaru) || kapBaru < 1) {
+        const msg = "ID Room dan Kapasitas Baru harus bilangan bulat minimal 1 (tidak boleh 0 atau minus).";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       const room = rooms.find(r => r.idRoom === idRoom);
       if (!room) {
-        addLog(`Room ${idRoom} tidak ditemukan.`, false);
-        setStageToast(`Room ${idRoom} tidak ditemukan.`, true);
+        const msg = `Room ${idRoom} tidak ditemukan.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       if (kapBaru < room.children.length) {
-        addLog(`Kapasitas baru (${kapBaru}) lebih kecil dari pasien aktif di ${room.namaRoom} (${room.children.length}).`, false);
-        setStageToast(`Kapasitas minimal ${room.children.length} (sesuai pasien aktif).`, true);
+        const msg = `Kapasitas baru (${kapBaru}) minimal ${room.children.length} sesuai jumlah pasien aktif di ${room.namaRoom}.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       room.kapasitas = kapBaru;
       playSound("klik");
+      const okMsg = `Kapasitas ${room.namaRoom} diubah menjadi ${kapBaru}.`;
       addLog(`Kapasitas Room [${idRoom}] ${room.namaRoom} diubah menjadi ${kapBaru}.`, true, `ubahKapasitas(L, ${idRoom}, ${kapBaru})`);
-      setStageToast(`Kapasitas ${room.namaRoom} diubah menjadi ${kapBaru}.`);
+      setStageToast(okMsg);
+      showModalFeedback("modalRoomFeedback", okMsg, true);
       render();
     }
 
     function uiHapusRoom() {
       const idRoom = parseStrictInt(document.getElementById("rDelId").value);
-      if (!Number.isInteger(idRoom) || idRoom <= 0) {
-        addLog("ID Room tidak valid.", false);
+      if (!Number.isInteger(idRoom) || idRoom < 1) {
+        const msg = "ID Room yang dihapus harus bilangan bulat minimal 1.";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       const idx = rooms.findIndex(r => r.idRoom === idRoom);
-      if (idx === -1) { addLog("Room tidak ditemukan.", false); render(); return; }
+      if (idx === -1) {
+        const msg = `Room ${idRoom} tidak ditemukan.`;
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
+        render();
+        return;
+      }
       if (rooms[idx].children.length > 0) {
-        addLog("Room tidak bisa dihapus karena masih menangani pasien.", false);
+        const msg = "Room tidak bisa dihapus karena masih menangani pasien.";
+        addLog(msg, false);
+        setStageToast(msg, true);
+        showModalFeedback("modalRoomFeedback", msg, false);
         render();
         return;
       }
       const [del] = rooms.splice(idx, 1);
       playSound("klik");
+      const okMsg = `Room [${del.idRoom}] ${del.namaRoom} dihapus.`;
       addLog(`Room ${del.namaRoom} dihapus.`, true, "hapusRoom(L, idRoom)");
-      setStageToast(`Room ${del.namaRoom} dihapus.`);
+      setStageToast(okMsg);
+      showModalFeedback("modalRoomFeedback", okMsg, true);
       render();
     }
 
@@ -2527,6 +2752,7 @@
     }
 
     window.addEventListener("resize", () => renderActors());
+    setupInputGuards();
     resetDemo();
     if (window.location.hash === "#arena") startGame();
   </script>

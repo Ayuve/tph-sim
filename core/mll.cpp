@@ -16,6 +16,26 @@ std::string toLowerStr(const std::string& s) {
     }
     return out;
 }
+bool hasAlphaChar(const std::string& s) {
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (std::isalpha(static_cast<unsigned char>(s[i]))) {
+            return true;
+        }
+    }
+    return false;
+}
+bool isLettersSpacesOnly(const std::string& s) {
+    bool hasAlpha = false;
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char ch = static_cast<unsigned char>(s[i]);
+        if (std::isalpha(ch)) {
+            hasAlpha = true;
+        } else if (ch != ' ') {
+            return false;
+        }
+    }
+    return hasAlpha;
+}
 } // namespace
 
 bool equalsIgnoreCase(const std::string& a, const std::string& b) {
@@ -38,7 +58,9 @@ adrRoom cariRoom(const ListRoom& L, int idRoom) {
 }
 
 bool tambahRoom(ListRoom& L, const Room& R) {
-    if (R.idRoom <= 0 || R.kapasitas <= 0 || cariRoom(L, R.idRoom) != nullptr) {
+    if (R.idRoom <= 0 || R.kapasitas <= 0 ||
+        !hasAlphaChar(R.namaRoom) || !isLettersSpacesOnly(R.jenisPenyakit) ||
+        cariRoom(L, R.idRoom) != nullptr) {
         return false;
     }
 

@@ -373,13 +373,13 @@ void handleMenuKelolaRoom(ListRoom& L, std::string& msg, bool& ok) {
 
         if (R.idRoom <= 0 || R.namaRoom.empty() || R.jenisPenyakit.empty()) {
             ok = false;
-            msg = "Gagal menambah room (ID harus positif, nama & penyakit wajib diisi).";
+            msg = "Gagal menambah room (ID harus >= 1, nama & penyakit wajib diisi).";
         } else if (tambahRoom(L, R)) {
             ok = true;
             msg = "Room " + R.namaRoom + " berhasil ditambahkan.";
         } else {
             ok = false;
-            msg = "Gagal menambah room (ID duplikat atau kapasitas <= 0).";
+            msg = "Gagal menambah room (ID duplikat, kapasitas < 1, atau nama/penyakit tidak valid).";
         }
     } else if (pilih == 2) {
         int idRoom = readInt("ID Room yang akan dihapus: ");

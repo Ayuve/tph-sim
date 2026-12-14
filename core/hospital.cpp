@@ -1,6 +1,7 @@
 #include "hospital.h"
 #include "queue.h"
 #include "mll.h"
+#include <cctype>
 #include <sstream>
 
 namespace {
@@ -8,6 +9,19 @@ std::string toStr(int val) {
     std::ostringstream oss;
     oss << val;
     return oss.str();
+}
+
+bool isLettersAndSpaces(const std::string& s) {
+    bool hasAlpha = false;
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char ch = static_cast<unsigned char>(s[i]);
+        if (std::isalpha(ch)) {
+            hasAlpha = true;
+        } else if (ch != ' ') {
+            return false;
+        }
+    }
+    return hasAlpha;
 }
 } // namespace
 
@@ -45,11 +59,19 @@ void initHospital(Queue& Q, ListRoom& L, HospitalStats& stats, bool withSeedData
 
 bool daftarkanPasien(Queue& Q, const ListRoom& L, Pasien P, HospitalStats& stats, std::string& pesan) {
     if (P.idPasien <= 0) {
-        pesan = "ID Pasien harus berupa bilangan positif.";
+        pesan = "ID Pasien harus berupa bilangan bulat positif (>= 1).";
         return false;
     }
     if (P.namaPasien.empty() || P.penyakit.empty()) {
         pesan = "Nama pasien dan penyakit tidak boleh kosong.";
+        return false;
+    }
+    if (!isLettersAndSpaces(P.namaPasien)) {
+        pesan = "Nama pasien hanya boleh berisi huruf dan spasi (tanpa angka/simbol).";
+        return false;
+    }
+    if (!isLettersAndSpaces(P.penyakit)) {
+        pesan = "Nama penyakit hanya boleh berisi huruf dan spasi.";
         return false;
     }
     if (P.urgensi != 1 && P.urgensi != 2) {
