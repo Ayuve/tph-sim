@@ -2,7 +2,7 @@
 
 Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Data, Fakultas Informatika, Universitas Telkom (2026).
 
-> 🌐 **Live Web Visualizer:** [https://tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)
+> 🌐 **Live Web Visualizer:** [https://antre-sehat.vercel.app](https://antre-sehat.vercel.app)
 
 ---
 
@@ -20,7 +20,7 @@ Proyek Tugas Besar Mata Kuliah **Struktur Data** — Program Studi S-1 Sains Dat
 
 ### Ringkasan Platform & Fitur Antarmuka
 **RS Antre Sehat** menyimulasikan alur antrean reception dan penanganan ruang poliklinik rumah sakit melalui dua struktur data utama (**Linked List Queue dengan Sisip Prioritas** & **Multi Linked List 1-to-Many**) dalam 3 antarmuka yang setara:
-1. **Web Interactive Visualizer (`web/index.html`)** — Simulasi visual interaktif di browser (`tph-sim-telkom.vercel.app`) dengan *bubble chat* resepsionis, modal pop-up pengisian data, animasi 2D, efek suara, dan *Mode Struktur Data*.
+1. **Web Interactive Visualizer (`web/index.html`)** — Simulasi visual interaktif di browser (`antre-sehat.vercel.app`) dengan *bubble chat* resepsionis, modal pop-up pengisian data, animasi 2D, efek suara, dan *Mode Struktur Data*.
 2. **Desktop GUI (Win32 Native C++)** — Jendela aplikasi visual dengan kartu antrean pasien, denah *Treatment Rooms*, interaksi klik kartu, dan panel kontrol (`tph_sim_gui.exe`).
 3. **Terminal Dashboard UI (Console)** — Tampilan menu & dashboard berbasis teks (`tph_sim.exe`).
 
@@ -138,7 +138,7 @@ TWO POINT HOSPITAL/
 * Compiler C++ (`g++` / MinGW) yang mendukung minimal **C++11**.
 
 ### Cara 1: Menjalankan Versi Web (Tanpa Instalasi)
-Buka langsung **[https://tph-sim-telkom.vercel.app](https://tph-sim-telkom.vercel.app)** atau buka file `web/index.html` di browser.
+Buka langsung **[https://antre-sehat.vercel.app](https://antre-sehat.vercel.app)** atau buka file `web/index.html` di browser.
 
 ### Cara 2: Menjalankan Versi Desktop GUI (C++ Win32)
 Klik dua kali **`tph_sim_gui.exe`** atau **`build_gui.bat`** (untuk compile ulang + langsung buka jendela GUI), atau via terminal:
